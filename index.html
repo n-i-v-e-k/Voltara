@@ -3,109 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VOLTARA Ingeniería y Construcción S.A.C. | Soluciones Eléctricas</title>
+    <title>VOLTARA Ingeniería y Construcción S.A.C. | Lima, Perú</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: #181818;
+            background-color: #161616;
             color: #F3F4F6;
         }
         .voltara-orange { color: #F26522; }
         .bg-voltara-orange { background-color: #F26522; }
         .border-voltara-orange { border-color: #F26522; }
+        .card-line {
+            position: relative;
+        }
+        .card-line::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #F26522 0%, #F26522 82%, transparent 82%);
+        }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-[#F26522] selection:text-white">
 
-    <!-- Navegación -->
-    <header class="sticky top-0 z-50 bg-[#141414]/95 backdrop-blur border-b border-neutral-800">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <!-- Logo SVG inspirado en la tarjeta -->
-            <a href="#" class="flex items-center gap-3">
-                <svg class="w-11 h-11" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M18 55C10 65 25 78 52 75C78 72 88 58 80 48" stroke="#F26522" stroke-width="5" stroke-linecap="round"/>
-                    <rect x="34" y="25" width="12" height="42" fill="#FFFFFF"/>
-                    <rect x="24" y="38" width="8" height="29" fill="#A3A3A3"/>
-                    <path d="M62 15L42 52H55L46 85L72 44H58L62 15Z" fill="#F26522"/>
+    <!-- Barra de Navegación -->
+    <header class="sticky top-0 z-50 bg-[#121212]/95 backdrop-blur-md border-b border-neutral-800">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <!-- Logo Vectorial Perfeccionado -->
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="w-12 h-12 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Órbita trasera -->
+                    <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F26522" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Edificio izquierdo (gris claro) -->
+                    <path d="M27 76V46L37 41V76H27Z" fill="#B8B8B8"/>
+                    <!-- Edificio central alto (blanco con ventanas) -->
+                    <path d="M40 76V26L54 19V76H40Z" fill="#FFFFFF"/>
+                    <rect x="43" y="29" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="27" width="3" height="4" fill="#161616"/>
+                    <rect x="43" y="36" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="34" width="3" height="4" fill="#161616"/>
+                    <rect x="43" y="43" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="41" width="3" height="4" fill="#161616"/>
+                    <rect x="43" y="50" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="48" width="3" height="4" fill="#161616"/>
+                    <!-- Edificio derecho bajo (gris) -->
+                    <path d="M57 76V52L66 56V76H57Z" fill="#9CA3AF"/>
+                    <!-- Rayo Naranja con borde oscuro para contraste -->
+                    <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Órbita delantera inferior -->
+                    <path d="M19 72C16 83 36 91 65 88" stroke="#F26522" stroke-width="5" stroke-linecap="round"/>
                 </svg>
                 <div>
-                    <span class="text-2xl font-extrabold tracking-wider text-white">VOL<span class="voltara-orange">TARA</span></span>
-                    <p class="text-[10px] tracking-widest text-neutral-300 font-semibold uppercase">Ingeniería y Construcción S.A.C.</p>
+                    <div class="text-2xl md:text-3xl font-black tracking-wide leading-none">
+                        <span class="text-white">VOL</span><span class="voltara-orange">TARA</span>
+                    </div>
+                    <p class="text-[9px] md:text-[10px] tracking-[0.16em] text-neutral-300 font-bold uppercase mt-1">
+                        Ingeniería y Construcción S.A.C.
+                    </p>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
-                <a href="#servicios" class="hover:text-[#F26522] transition">Servicios</a>
-                <a href="#contacto" class="hover:text-[#F26522] transition">Contacto</a>
-                <a href="https://wa.me/51910068751?text=Hola%20Ing.%20Jorge,%20me%20interesa%20cotizar%20un%20proyecto%20con%20VOLTARA" target="_blank" class="bg-voltara-orange hover:bg-orange-600 text-white px-5 py-2.5 rounded-md font-bold transition shadow-lg shadow-orange-500/20">
-                    <i class="fab fa-whatsapp mr-2"></i>Cotizar Ahora
-                </a>
-            </nav>
+            <!-- Enlaces de sección + Botones solo iconos -->
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-neutral-300">
+                    <a href="#servicios" class="hover:text-[#F26522] transition">Servicios</a>
+                    <a href="#proyectos" class="hover:text-[#F26522] transition">Proyectos</a>
+                    <a href="#contacto" class="hover:text-[#F26522] transition">Contacto</a>
+                </nav>
+
+                <!-- Botones solo iconos -->
+                <div class="flex items-center gap-2">
+                    <a href="https://wa.me/51910068751?text=Hola%20Ing.%20Jorge,%20deseo%20consultar%20por%20un%20servicio%20de%20VOLTARA" target="_blank" title="WhatsApp" aria-label="WhatsApp"
+                       class="w-10 h-10 rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-white flex items-center justify-center text-lg transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:jorgeh0981@gmail.com" title="Correo electrónico" aria-label="Correo electrónico"
+                       class="w-10 h-10 rounded-lg bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] hover:bg-[#F26522] hover:text-white flex items-center justify-center text-base transition">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" title="LinkedIn" aria-label="LinkedIn"
+                       class="w-10 h-10 rounded-lg bg-[#0A66C2]/15 border border-[#0A66C2]/40 text-[#3897f0] hover:bg-[#0A66C2] hover:text-white flex items-center justify-center text-base transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- Sección Principal (Hero) -->
-    <section class="relative py-20 md:py-28 px-4 overflow-hidden border-b-4 border-voltara-orange bg-gradient-to-br from-[#1f1f1f] via-[#181818] to-[#111111]">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <span class="inline-block bg-orange-500/10 border border-orange-500/30 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
-                    Empresa del rubro eléctrico
-                </span>
+    <!-- Hero Principal con Marca de Agua Vectorial -->
+    <section class="relative py-20 md:py-28 px-4 overflow-hidden bg-gradient-to-br from-[#202020] via-[#161616] to-[#101010] border-b-4 border-voltara-orange">
+        <!-- Marca de agua gigante inspirada en el reverso de la tarjeta -->
+        <svg class="absolute -right-16 -bottom-16 w-[460px] h-[460px] opacity-[0.07] pointer-events-none" viewBox="0 0 120 110" fill="none">
+            <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F26522" stroke-width="6" stroke-linecap="round"/>
+            <path d="M27 76V46L37 41V76H27Z" fill="#F26522"/>
+            <path d="M40 76V26L54 19V76H40Z" fill="#F26522"/>
+            <path d="M57 76V52L66 56V76H57Z" fill="#F26522"/>
+            <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522"/>
+        </svg>
+
+        <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-2 bg-[#F26522]/10 border border-[#F26522]/30 text-[#F26522] text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-5">
+                    <i class="fas fa-location-dot"></i> Lima Metropolitana, Perú
+                </div>
                 <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-6">
-                    Soluciones integrales en <span class="voltara-orange">Ingeniería Eléctrica</span> y Seguridad
+                    Empresa del rubro eléctrico especialista en <span class="voltara-orange">ingeniería y seguridad</span>
                 </h1>
                 <p class="text-neutral-300 text-lg mb-8 leading-relaxed">
-                    Especialistas en diseño, ejecución y mantenimiento de proyectos eléctricos, redes estructuradas y sistemas de protección para el sector comercial, industrial y residencial.
+                    Ejecutamos proyectos, instalaciones y mantenimiento preventivo/correctivo en media y baja tensión, sistemas contraincendio, redes estructuradas y seguridad electrónica en todo Lima.
                 </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="https://wa.me/51910068751" target="_blank" class="bg-voltara-orange hover:bg-orange-600 text-white px-6 py-3.5 rounded-lg font-bold flex items-center gap-2 transition shadow-lg">
-                        <i class="fab fa-whatsapp text-xl"></i> Contactar por WhatsApp
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#servicios" class="bg-voltara-orange hover:bg-orange-600 text-white px-7 py-3.5 rounded-lg font-bold transition shadow-lg shadow-orange-600/20">
+                        Nuestros Servicios
                     </a>
-                    <a href="#servicios" class="border border-neutral-600 hover:border-[#F26522] text-white px-6 py-3.5 rounded-lg font-bold transition">
-                        Ver Servicios
+                    <a href="#proyectos" class="bg-[#242424] hover:bg-neutral-800 border border-neutral-700 text-white px-7 py-3.5 rounded-lg font-bold transition">
+                        Ver Proyectos
                     </a>
                 </div>
             </div>
 
-            <!-- Tarjeta Resumen de Contacto Directo -->
-            <div class="bg-[#222222] border border-neutral-700 p-8 rounded-2xl shadow-2xl">
-                <div class="border-b border-neutral-700 pb-4 mb-6">
-                    <h2 class="text-xl font-bold text-white">Atención Directa</h2>
-                    <p class="text-sm text-neutral-400">Jorge Huerta Julca — Representante</p>
-                </div>
-                <div class="space-y-4">
-                    <a href="tel:+51910068751" class="flex items-center gap-4 p-3 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 border border-neutral-800 transition">
-                        <div class="w-10 h-10 rounded-full bg-voltara-orange/20 text-[#F26522] flex items-center justify-center">
+            <!-- Tarjeta de Contacto Directo (Estilo Tarjeta de Presentación) -->
+            <div class="md:col-span-5">
+                <div class="bg-[#1E1E1E] border border-neutral-700/80 rounded-2xl p-7 shadow-2xl">
+                    <div class="pb-4 mb-5 border-b border-neutral-700 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-[#F26522] font-bold">Contacto Directo</span>
+                            <h2 class="text-xl font-extrabold text-white mt-0.5">Jorge Huerta Julca</h2>
+                        </div>
+                        <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] flex items-center justify-center text-lg">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-neutral-300 mb-6">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-phone text-[#F26522] w-4 text-center"></i>
+                            <span class="font-semibold text-white">910 068 751</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-[#F26522] w-4 text-center"></i>
+                            <span class="font-semibold text-white">jorgeh0981@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-[#F26522] w-4 text-center"></i>
+                            <span>Cobertura en toda Lima Metropolitana</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Solo Iconos -->
+                    <div class="grid grid-cols-4 gap-3 pt-2">
+                        <a href="https://wa.me/51910068751" target="_blank" title="Escribir por WhatsApp" aria-label="WhatsApp"
+                           class="h-12 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-2xl transition shadow-md">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+51910068751" title="Llamar al 910 068 751" aria-label="Llamar"
+                           class="h-12 rounded-xl bg-[#F26522] hover:bg-orange-600 text-white flex items-center justify-center text-xl transition shadow-md">
                             <i class="fas fa-phone"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs text-neutral-400">Llamada directa / Celular</p>
-                            <p class="font-bold text-white">910 068 751</p>
-                        </div>
-                    </a>
-
-                    <a href="mailto:jorgeh0981@gmail.com" class="flex items-center gap-4 p-3 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 border border-neutral-800 transition">
-                        <div class="w-10 h-10 rounded-full bg-voltara-orange/20 text-[#F26522] flex items-center justify-center">
+                        </a>
+                        <a href="mailto:jorgeh0981@gmail.com" title="Enviar correo" aria-label="Correo"
+                           class="h-12 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white flex items-center justify-center text-xl transition shadow-md">
                             <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs text-neutral-400">Correo electrónico</p>
-                            <p class="font-bold text-white break-all">jorgeh0981@gmail.com</p>
-                        </div>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" class="flex items-center gap-4 p-3 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 border border-neutral-800 transition">
-                        <div class="w-10 h-10 rounded-full bg-voltara-orange/20 text-[#F26522] flex items-center justify-center">
+                        </a>
+                        <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" title="Ver perfil de LinkedIn" aria-label="LinkedIn"
+                           class="h-12 rounded-xl bg-[#0A66C2] hover:bg-[#08529c] text-white flex items-center justify-center text-xl transition shadow-md">
                             <i class="fab fa-linkedin-in"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs text-neutral-400">Perfil Profesional</p>
-                            <p class="font-bold text-white">Conectar en LinkedIn</p>
-                        </div>
-                    </a>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -113,90 +180,279 @@
 
     <!-- Sección de Servicios -->
     <section id="servicios" class="py-20 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Nuestros <span class="voltara-orange">Servicios Especializados</span></h2>
-            <div class="w-24 h-1 bg-voltara-orange mx-auto rounded"></div>
+        <div class="mb-14">
+            <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Especialidades</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white">Nuestros Servicios</h2>
+            <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 gap-7">
             <!-- Servicio 1 -->
-            <div class="bg-[#222222] border border-neutral-800 hover:border-[#F26522] p-8 rounded-xl transition group">
-                <div class="w-14 h-14 rounded-full bg-voltara-orange/15 border border-voltara-orange text-[#F26522] flex items-center justify-center text-2xl mb-6 group-hover:bg-voltara-orange group-hover:text-white transition">
-                    <i class="fas fa-bolt"></i>
+            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition flex flex-col justify-between group">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-xl shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-white leading-snug">
+                            Sistemas eléctricos en media y baja tensión <span class="text-neutral-400 font-medium text-base">(proyectos y mantenimiento)</span>
+                        </h3>
+                    </div>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Diseño e instalación de tableros eléctricos, subestaciones, sistemas de puesta a tierra, iluminación industrial y mantenimiento preventivo y correctivo bajo el Código Nacional de Electricidad.
+                    </p>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-3">Sistemas eléctricos en media y baja tensión</h3>
-                <p class="text-neutral-400 text-sm leading-relaxed mb-6">
-                    Desarrollo integral de proyectos eléctricos, tableros de distribución, subestaciones, pozos a tierra y mantenimiento preventivo y correctivo.
-                </p>
-                <a href="https://wa.me/51910068751?text=Hola,%20solicito%20información%20sobre%20Sistemas%20Eléctricos%20en%20Media%20y%20Baja%20Tensión" target="_blank" class="text-sm font-bold text-[#F26522] hover:underline flex items-center gap-2">
-                    Solicitar cotización <i class="fas fa-arrow-right"></i>
-                </a>
+                <div class="flex items-center justify-between pt-4 border-t border-neutral-800">
+                    <span class="text-xs text-neutral-400 font-semibold">Cotizar este servicio</span>
+                    <a href="https://wa.me/51910068751?text=Hola,%20solicito%20cotización%20para%20Sistemas%20Eléctricos%20en%20Media%20y%20Baja%20Tensión" target="_blank" title="Consultar por WhatsApp"
+                       class="w-9 h-9 rounded-lg bg-[#25D366]/15 text-[#25D366] hover:bg-[#25D366] hover:text-white flex items-center justify-center transition">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a>
+                </div>
             </div>
 
             <!-- Servicio 2 -->
-            <div class="bg-[#222222] border border-neutral-800 hover:border-[#F26522] p-8 rounded-xl transition group">
-                <div class="w-14 h-14 rounded-full bg-voltara-orange/15 border border-voltara-orange text-[#F26522] flex items-center justify-center text-2xl mb-6 group-hover:bg-voltara-orange group-hover:text-white transition">
-                    <i class="fas fa-fire-extinguisher"></i>
+            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition flex flex-col justify-between group">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-xl shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-white leading-snug">
+                            Sistema contraincendio
+                        </h3>
+                    </div>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Implementación de centrales de detección y alarma contra incendios, sensores de humo/temperatura, luces de emergencia y redes contraincendio para inspecciones ITSE / INDECI.
+                    </p>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-3">Sistema contraincendio</h3>
-                <p class="text-neutral-400 text-sm leading-relaxed mb-6">
-                    Instalación y mantenimiento de sistemas de detección, alarma contra incendios y redes de agua contraincendio bajo normativa vigente.
-                </p>
-                <a href="https://wa.me/51910068751?text=Hola,%20solicito%20información%20sobre%20Sistema%20Contraincendio" target="_blank" class="text-sm font-bold text-[#F26522] hover:underline flex items-center gap-2">
-                    Solicitar cotización <i class="fas fa-arrow-right"></i>
-                </a>
+                <div class="flex items-center justify-between pt-4 border-t border-neutral-800">
+                    <span class="text-xs text-neutral-400 font-semibold">Cotizar este servicio</span>
+                    <a href="https://wa.me/51910068751?text=Hola,%20solicito%20cotización%20para%20Sistema%20Contraincendio" target="_blank" title="Consultar por WhatsApp"
+                       class="w-9 h-9 rounded-lg bg-[#25D366]/15 text-[#25D366] hover:bg-[#25D366] hover:text-white flex items-center justify-center transition">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a>
+                </div>
             </div>
 
             <!-- Servicio 3 -->
-            <div class="bg-[#222222] border border-neutral-800 hover:border-[#F26522] p-8 rounded-xl transition group">
-                <div class="w-14 h-14 rounded-full bg-voltara-orange/15 border border-voltara-orange text-[#F26522] flex items-center justify-center text-2xl mb-6 group-hover:bg-voltara-orange group-hover:text-white transition">
-                    <i class="fas fa-network-wired"></i>
+            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition flex flex-col justify-between group">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-xl shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-white leading-snug">
+                            Sistema de redes y cableado estructurado
+                        </h3>
+                    </div>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Instalación de puntos de red Cat 6 / Cat 6A, tendido de fibra óptica, ordenamiento de gabinetes de comunicaciones (racks), patch panels y certificación de enlaces de datos.
+                    </p>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-3">Sistema de redes y cableado estructurado</h3>
-                <p class="text-neutral-400 text-sm leading-relaxed mb-6">
-                    Implementación de infraestructura de telecomunicaciones, fibra óptica, gabinetes de datos y certificación de puntos de red.
-                </p>
-                <a href="https://wa.me/51910068751?text=Hola,%20solicito%20información%20sobre%20Redes%20y%20Cableado%20Estructurado" target="_blank" class="text-sm font-bold text-[#F26522] hover:underline flex items-center gap-2">
-                    Solicitar cotización <i class="fas fa-arrow-right"></i>
-                </a>
+                <div class="flex items-center justify-between pt-4 border-t border-neutral-800">
+                    <span class="text-xs text-neutral-400 font-semibold">Cotizar este servicio</span>
+                    <a href="https://wa.me/51910068751?text=Hola,%20solicito%20cotización%20para%20Redes%20y%20Cableado%20Estructurado" target="_blank" title="Consultar por WhatsApp"
+                       class="w-9 h-9 rounded-lg bg-[#25D366]/15 text-[#25D366] hover:bg-[#25D366] hover:text-white flex items-center justify-center transition">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a>
+                </div>
             </div>
 
             <!-- Servicio 4 -->
-            <div class="bg-[#222222] border border-neutral-800 hover:border-[#F26522] p-8 rounded-xl transition group">
-                <div class="w-14 h-14 rounded-full bg-voltara-orange/15 border border-voltara-orange text-[#F26522] flex items-center justify-center text-2xl mb-6 group-hover:bg-voltara-orange group-hover:text-white transition">
-                    <i class="fas fa-video"></i>
+            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition flex flex-col justify-between group">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-xl shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-white leading-snug">
+                            Sistema de CCTV y control de acceso
+                        </h3>
+                    </div>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Cámaras de videovigilancia IP y analógicas HD, grabación NVR/DVR, visualización desde celular, lectoras biométricas, cerraduras electromagnéticas y control vehicular/peatonal.
+                    </p>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-3">Sistema de CCTV y control de acceso</h3>
-                <p class="text-neutral-400 text-sm leading-relaxed mb-6">
-                    Videovigilancia de alta definición, monitoreo remoto, controles biométricos y automatización de accesos para empresas y edificios.
-                </p>
-                <a href="https://wa.me/51910068751?text=Hola,%20solicito%20información%20sobre%20CCTV%20y%20Control%20de%20Acceso" target="_blank" class="text-sm font-bold text-[#F26522] hover:underline flex items-center gap-2">
-                    Solicitar cotización <i class="fas fa-arrow-right"></i>
-                </a>
+                <div class="flex items-center justify-between pt-4 border-t border-neutral-800">
+                    <span class="text-xs text-neutral-400 font-semibold">Cotizar este servicio</span>
+                    <a href="https://wa.me/51910068751?text=Hola,%20solicito%20cotización%20para%20CCTV%20y%20Control%20de%20Acceso" target="_blank" title="Consultar por WhatsApp"
+                       class="w-9 h-9 rounded-lg bg-[#25D366]/15 text-[#25D366] hover:bg-[#25D366] hover:text-white flex items-center justify-center transition">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer / Contacto -->
-    <footer id="contacto" class="bg-[#121212] border-t border-neutral-800 py-12 px-4">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-            <div>
-                <h4 class="text-lg font-bold text-white">VOLTARA INGENIERÍA Y CONSTRUCCIÓN S.A.C.</h4>
-                <p class="text-sm text-neutral-400">Jorge Huerta Julca — Proyectos y Mantenimiento Eléctrico</p>
+    <!-- Galería de Proyectos -->
+    <section id="proyectos" class="py-20 px-4 bg-[#121212] border-t border-neutral-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Portafolio en Lima</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Proyectos Ejecutados</h2>
+                    <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
+                </div>
+
+                <!-- Filtros de Galería -->
+                <div class="flex flex-wrap gap-2 text-xs font-bold" id="filtros">
+                    <button onclick="filtrarProyectos('todos', this)" class="filtro-btn bg-[#F26522] text-white px-4 py-2 rounded-lg transition">Todos</button>
+                    <button onclick="filtrarProyectos('electrico', this)" class="filtro-btn bg-[#1F1F1F] text-neutral-300 hover:text-white px-4 py-2 rounded-lg border border-neutral-800 transition">Media / Baja Tensión</button>
+                    <button onclick="filtrarProyectos('contraincendio', this)" class="filtro-btn bg-[#1F1F1F] text-neutral-300 hover:text-white px-4 py-2 rounded-lg border border-neutral-800 transition">Contraincendio</button>
+                    <button onclick="filtrarProyectos('redes', this)" class="filtro-btn bg-[#1F1F1F] text-neutral-300 hover:text-white px-4 py-2 rounded-lg border border-neutral-800 transition">Redes & CCTV</button>
+                </div>
             </div>
-            <div class="flex flex-wrap gap-3">
-                <a href="https://wa.me/51910068751" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold text-sm transition">
-                    <i class="fab fa-whatsapp mr-1"></i> WhatsApp
+
+            <!-- Grid de Fotos (Reemplaza las URLs de src="" con tus fotos reales) -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galeria-grid">
+                <!-- Proyecto 1 -->
+                <div class="proyecto-card electrico bg-[#1C1C1C] border border-neutral-800 rounded-xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Tableros Eléctricos" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                            Baja Tensión
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-base mb-1">Montaje de Tableros Generales</h3>
+                        <p class="text-xs text-neutral-400">Instalación, peinado de cables y balanceo de cargas en planta industrial — Lima.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="proyecto-card electrico bg-[#1C1C1C] border border-neutral-800 rounded-xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Mantenimiento Media Tensión" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                            Media Tensión
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-base mb-1">Mantenimiento de Subestación y Pozo a Tierra</h3>
+                        <p class="text-xs text-neutral-400">Medición de resistividad y mantenimiento preventivo en edificio comercial — Lima.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3 -->
+                <div class="proyecto-card contraincendio bg-[#1C1C1C] border border-neutral-800 rounded-xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=800&q=80" alt="Sistema Contraincendio" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                            Contraincendio
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-base mb-1">Detección y Alarma Contraincendio</h3>
+                        <p class="text-xs text-neutral-400">Central direccionable, detectores fotoeléctricos y estaciones manuales — Lima.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 4 -->
+                <div class="proyecto-card redes bg-[#1C1C1C] border border-neutral-800 rounded-xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Cableado Estructurado" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                            Redes y Datos
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-base mb-1">Gabinete de Comunicaciones y Cableado Cat 6A</h3>
+                        <p class="text-xs text-neutral-400">Implementación de rack de datos y puntos certificados para oficinas — Lima.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5 -->
+                <div class="proyecto-card redes bg-[#1C1C1C] border border-neutral-800 rounded-xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" alt="Sistema CCTV" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                            CCTV y Accesos
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-base mb-1">Videovigilancia IP y Control Biométrico</h3>
+                        <p class="text-xs text-neutral-400">Cámaras perimetrales de alta resolución y control de ingreso en almacén — Lima.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 6 -->
+                <div class="proyecto-card electrico bg-[#1C1C1C] border border-neutral-800 rounded-xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Instalaciones Industriales" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                            Proyectos Eléctricos
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-base mb-1">Canalización y Bandejas Portacables</h3>
+                        <p class="text-xs text-neutral-400">Tendido eléctrico industrial con tubería conduit EMT y bandejas galvanizadas — Lima.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-[#0F0F0F] border-t-2 border-voltara-orange py-12 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <div class="text-2xl font-black tracking-wide">
+                    <span class="text-white">VOL</span><span class="voltara-orange">TARA</span>
+                </div>
+                <p class="text-xs tracking-widest text-neutral-400 uppercase font-semibold">Ingeniería y Construcción S.A.C.</p>
+                <p class="text-sm text-neutral-400 mt-2">Jorge Huerta Julca &bull; Cel: 910 068 751 &bull; Lima, Perú</p>
+            </div>
+
+            <!-- Botones solo iconos en el footer -->
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/51910068751" target="_blank" title="WhatsApp" aria-label="WhatsApp"
+                   class="w-11 h-11 rounded-full bg-[#25D366] hover:scale-110 text-white flex items-center justify-center text-xl transition">
+                    <i class="fab fa-whatsapp"></i>
                 </a>
-                <a href="mailto:jorgeh0981@gmail.com" class="bg-neutral-800 hover:bg-neutral-700 text-white px-4 py-2 rounded font-semibold text-sm transition">
-                    <i class="fas fa-envelope mr-1"></i> Correo
+                <a href="tel:+51910068751" title="Llamar" aria-label="Llamar"
+                   class="w-11 h-11 rounded-full bg-[#F26522] hover:scale-110 text-white flex items-center justify-center text-lg transition">
+                    <i class="fas fa-phone"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" class="bg-[#0A66C2] hover:bg-blue-700 text-white px-4 py-2 rounded font-semibold text-sm transition">
-                    <i class="fab fa-linkedin mr-1"></i> LinkedIn
+                <a href="mailto:jorgeh0981@gmail.com" title="Correo" aria-label="Correo"
+                   class="w-11 h-11 rounded-full bg-neutral-800 hover:bg-neutral-700 hover:scale-110 border border-neutral-600 text-white flex items-center justify-center text-lg transition">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" title="LinkedIn" aria-label="LinkedIn"
+                   class="w-11 h-11 rounded-full bg-[#0A66C2] hover:scale-110 text-white flex items-center justify-center text-xl transition">
+                    <i class="fab fa-linkedin-in"></i>
                 </a>
             </div>
         </div>
     </footer>
 
+    <!-- Botón Flotante de WhatsApp (Solo Icono) -->
+    <a href="https://wa.me/51910068751?text=Hola%20VOLTARA,%20quisiera%20solicitar%20una%20cotización" target="_blank" title="Contactar por WhatsApp" aria-label="WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-3xl shadow-2xl shadow-green-500/30 hover:scale-110 transition">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Script para filtrar la galería de proyectos -->
+    <script>
+        function filtrarProyectos(categoria, boton) {
+            const tarjetas = document.querySelectorAll('.proyecto-card');
+            const botones = document.querySelectorAll('.filtro-btn');
+
+            botones.forEach(btn => {
+                btn.classList.remove('bg-[#F26522]', 'text-white');
+                btn.classList.add('bg-[#1F1F1F]', 'text-neutral-300');
+            });
+            boton.classList.remove('bg-[#1F1F1F]', 'text-neutral-300');
+            boton.classList.add('bg-[#F26522]', 'text-white');
+
+            tarjetas.forEach(tarjeta => {
+                if (categoria === 'todos' || tarjeta.classList.contains(categoria)) {
+                    tarjeta.style.display = 'block';
+                } else {
+                    tarjeta.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
