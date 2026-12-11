@@ -73,15 +73,15 @@
                     <a href="#nosotros" class="hover:text-[#F26522] transition">Nosotros</a>
                     <a href="#servicios" class="hover:text-[#F26522] transition">Servicios</a>
                     <a href="#proyectos" class="hover:text-[#F26522] transition">Proyectos</a>
-                    <a href="#contacto" class="hover:text-[#F26522] transition">Contacto</a>
+                    <button type="button" onclick="abrirApartadoContacto()" class="hover:text-[#F26522] transition cursor-pointer">Contacto</button>
                 </nav>
 
                 <!-- Botones solo iconos -->
                 <div class="flex items-center gap-2">
-                    <a href="#contacto" title="Formulario de Contacto" aria-label="Formulario de Contacto"
-                       class="w-10 h-10 rounded-lg bg-neutral-800 border border-neutral-700 text-white hover:border-[#F26522] hover:bg-[#F26522] flex items-center justify-center text-base transition">
+                    <button type="button" onclick="abrirApartadoContacto()" title="Formulario de Contacto" aria-label="Formulario de Contacto"
+                            class="w-10 h-10 rounded-lg bg-neutral-800 border border-neutral-700 text-white hover:border-[#F26522] hover:bg-[#F26522] flex items-center justify-center text-base transition cursor-pointer">
                         <i class="fas fa-paper-plane"></i>
-                    </a>
+                    </button>
                     <a href="https://wa.me/51910068751?text=Hola%20Ing.%20Jorge,%20deseo%20consultar%20por%20un%20servicio%20de%20VOLTARA" target="_blank" title="WhatsApp" aria-label="WhatsApp"
                        class="w-10 h-10 rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-white flex items-center justify-center text-lg transition">
                         <i class="fab fa-whatsapp"></i>
@@ -98,6 +98,9 @@
             </div>
         </div>
     </header>
+
+    <!-- Feed principal de la página -->
+    <main id="feed-principal">
 
     <!-- Hero principal con marca de agua -->
     <section class="relative py-20 md:py-28 px-4 overflow-hidden bg-gradient-to-br from-[#202020] via-[#161616] to-[#101010] border-b-4 border-voltara-orange">
@@ -131,9 +134,9 @@
                     <a href="#proyectos" class="bg-[#242424] hover:bg-neutral-800 border border-neutral-700 text-white px-7 py-3.5 rounded-lg font-bold transition">
                         Ver Proyectos
                     </a>
-                    <a href="#contacto" class="bg-[#1B1B1B] hover:bg-neutral-800 border border-[#F26522]/60 text-[#F26522] hover:text-white px-7 py-3.5 rounded-lg font-bold transition">
+                    <button type="button" onclick="abrirApartadoContacto()" class="bg-[#1B1B1B] hover:bg-neutral-800 border border-[#F26522]/60 text-[#F26522] hover:text-white px-7 py-3.5 rounded-lg font-bold transition cursor-pointer">
                         Contáctanos
-                    </a>
+                    </button>
                 </div>
             </div>
 
@@ -305,7 +308,7 @@
                         <h3 class="text-lg font-bold text-white leading-snug">Celdas de Media Tensión e Infraestructura</h3>
                     </div>
                     <p class="text-neutral-400 text-xs md:text-sm leading-relaxed mb-6">
-                        Alineamiento, conexionado, pruebas técnicas y puesta en servicio de celdas de media tensión para complejos sistemas industriales y comerciales.
+                        Alineamiento, conexionado, pruebas técnicas y puesta en servicio de celdas de media tensión para complejos industriales y comerciales.
                     </p>
                 </div>
                 <div class="flex items-center justify-between pt-4 border-t border-neutral-800">
@@ -646,13 +649,22 @@
         </div>
     </section>
 
-    <!-- Sección de Contacto: Formulario, Ubicación en Google Maps y Datos Corporativos -->
-    <section id="contacto" class="py-20 px-4 bg-[#161616] border-b border-neutral-800">
+    </main>
+
+    <!-- Apartado de Contacto -->
+    <section id="contacto" class="hidden min-h-screen py-16 px-4 bg-[#161616] border-b border-neutral-800">
         <div class="max-w-6xl mx-auto">
-            <div class="mb-12">
-                <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Atención y Visitas Técnicas</p>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Contáctanos</h2>
-                <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Apartado de Contacto</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Contáctanos</h2>
+                    <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
+                </div>
+
+                <button type="button" onclick="cerrarApartadoContacto()"
+                        class="self-start sm:self-auto bg-[#1E1E1E] hover:bg-neutral-800 border border-neutral-700 hover:border-[#F26522] text-white px-5 py-2.5 rounded-lg font-bold text-sm transition flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-arrow-left text-[#F26522]"></i> Volver al Inicio
+                </button>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
@@ -705,11 +717,11 @@
 
                         <div class="flex flex-wrap items-center gap-3 pt-2">
                             <button type="submit"
-                                    class="bg-voltara-orange hover:bg-orange-600 text-white font-bold text-sm px-6 py-3.5 rounded-lg transition shadow-lg shadow-orange-600/20 flex items-center gap-2">
+                                    class="bg-voltara-orange hover:bg-orange-600 text-white font-bold text-sm px-6 py-3.5 rounded-lg transition shadow-lg shadow-orange-600/20 flex items-center gap-2 cursor-pointer">
                                 <i class="fas fa-paper-plane"></i> Enviar Mensaje
                             </button>
                             <button type="button" onclick="enviarPorWhatsApp()"
-                                    class="bg-[#25D366]/15 hover:bg-[#25D366] border border-[#25D366]/40 text-[#25D366] hover:text-white font-bold text-sm px-5 py-3.5 rounded-lg transition flex items-center gap-2">
+                                    class="bg-[#25D366]/15 hover:bg-[#25D366] border border-[#25D366]/40 text-[#25D366] hover:text-white font-bold text-sm px-5 py-3.5 rounded-lg transition flex items-center gap-2 cursor-pointer">
                                 <i class="fab fa-whatsapp text-lg"></i> Enviar por WhatsApp
                             </button>
                         </div>
@@ -870,6 +882,19 @@
 
     <!-- Script para filtrar la galería de proyectos -->
     <script>
+        function abrirApartadoContacto() {
+            document.getElementById('feed-principal').classList.add('hidden');
+            const contacto = document.getElementById('contacto');
+            contacto.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cerrarApartadoContacto() {
+            document.getElementById('contacto').classList.add('hidden');
+            document.getElementById('feed-principal').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function filtrarProyectos(categoria, boton) {
             const tarjetas = document.querySelectorAll('.proyecto-card');
             const botones = document.querySelectorAll('.filtro-btn');
