@@ -128,66 +128,47 @@
     <!-- Barra de Navegación -->
     <header class="sticky top-0 z-50 bg-[#121212]/95 backdrop-blur-md border-b border-neutral-800">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
-            <!-- Botón Menú Izquierdo + Logo -->
-            <div class="flex items-center gap-3.5">
+            <!-- Botón Menú Izquierdo -->
+            <div class="flex items-center">
                 <button type="button" onclick="abrirMenuLateral()" title="Abrir menú de navegación" aria-label="Abrir menú"
                         class="w-10 h-10 rounded-lg bg-[#1E1E1E] border border-neutral-700 hover:border-[#F26522] text-white hover:text-[#F26522] flex items-center justify-center text-lg transition cursor-pointer">
                     <i class="fas fa-bars"></i>
                 </button>
+            </div>
 
-                <a href="#" onclick="cerrarApartadoContacto()" class="flex items-center gap-3 group">
-                    <svg class="w-12 h-12 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Órbita trasera -->
-                        <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F26522" stroke-width="5.5" stroke-linecap="round"/>
-                        <!-- Edificio izquierdo (gris claro) -->
-                        <path d="M27 76V46L37 41V76H27Z" fill="#B8B8B8"/>
-                        <!-- Edificio central alto (blanco con ventanas) -->
-                        <path d="M40 76V26L54 19V76H40Z" fill="#FFFFFF"/>
-                        <rect x="43" y="29" width="3" height="4" fill="#161616"/>
-                        <rect x="48" y="27" width="3" height="4" fill="#161616"/>
-                        <rect x="43" y="36" width="3" height="4" fill="#161616"/>
-                        <rect x="48" y="34" width="3" height="4" fill="#161616"/>
-                        <rect x="43" y="43" width="3" height="4" fill="#161616"/>
-                        <rect x="48" y="41" width="3" height="4" fill="#161616"/>
-                        <rect x="43" y="50" width="3" height="4" fill="#161616"/>
-                        <rect x="48" y="48" width="3" height="4" fill="#161616"/>
-                        <!-- Edificio derecho bajo (gris) -->
-                        <path d="M57 76V52L66 56V76H57Z" fill="#9CA3AF"/>
-                        <!-- Rayo Naranja con borde oscuro para contraste -->
-                        <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
-                        <!-- Órbita delantera inferior -->
-                        <path d="M19 72C16 83 36 91 65 88" stroke="#F26522" stroke-width="5" stroke-linecap="round"/>
-                    </svg>
-                    <div>
-                        <div class="text-2xl md:text-3xl font-black tracking-wide leading-none">
-                            <span class="text-white">VOL</span><span class="voltara-orange">TARA</span>
-                        </div>
-                        <p class="text-[9px] md:text-[10px] tracking-[0.16em] text-neutral-300 font-bold uppercase mt-1">
-                            Ingeniería y Construcción S.A.C.
-                        </p>
+            <!-- Logo en el lado derecho -->
+            <a href="#" onclick="cerrarApartadoContacto()" class="flex items-center gap-3 group text-right">
+                <div>
+                    <div class="text-2xl md:text-3xl font-black tracking-wide leading-none">
+                        <span class="text-white">VOL</span><span class="voltara-orange">TARA</span>
                     </div>
-                </a>
-            </div>
-
-            <!-- Botones solo iconos -->
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="abrirApartadoContacto()" title="Formulario de Contacto" aria-label="Formulario de Contacto"
-                        class="w-10 h-10 rounded-lg bg-neutral-800 border border-neutral-700 text-white hover:border-[#F26522] hover:bg-[#F26522] flex items-center justify-center text-base transition cursor-pointer">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-                <a href="https://wa.me/51910068751?text=Hola%20Ing.%20Jorge,%20deseo%20consultar%20por%20un%20servicio%20de%20VOLTARA" target="_blank" title="WhatsApp" aria-label="WhatsApp"
-                   class="w-10 h-10 rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-white flex items-center justify-center text-lg transition">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="mailto:jorgeh0981@gmail.com" title="Correo electrónico" aria-label="Correo electrónico"
-                   class="w-10 h-10 rounded-lg bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] hover:bg-[#F26522] hover:text-white flex items-center justify-center text-base transition">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" title="LinkedIn" aria-label="LinkedIn"
-                   class="w-10 h-10 rounded-lg bg-[#0A66C2]/15 border border-[#0A66C2]/40 text-[#3897f0] hover:bg-[#0A66C2] hover:text-white flex items-center justify-center text-base transition">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-            </div>
+                    <p class="text-[9px] md:text-[10px] tracking-[0.16em] text-neutral-300 font-bold uppercase mt-1">
+                        Ingeniería y Construcción S.A.C.
+                    </p>
+                </div>
+                <svg class="w-12 h-12 transition-transform duration-300 group-hover:scale-105 shrink-0" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Órbita trasera -->
+                    <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F26522" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Edificio izquierdo (gris claro) -->
+                    <path d="M27 76V46L37 41V76H27Z" fill="#B8B8B8"/>
+                    <!-- Edificio central alto (blanco con ventanas) -->
+                    <path d="M40 76V26L54 19V76H40Z" fill="#FFFFFF"/>
+                    <rect x="43" y="29" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="27" width="3" height="4" fill="#161616"/>
+                    <rect x="43" y="36" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="34" width="3" height="4" fill="#161616"/>
+                    <rect x="43" y="43" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="41" width="3" height="4" fill="#161616"/>
+                    <rect x="43" y="50" width="3" height="4" fill="#161616"/>
+                    <rect x="48" y="48" width="3" height="4" fill="#161616"/>
+                    <!-- Edificio derecho bajo (gris) -->
+                    <path d="M57 76V52L66 56V76H57Z" fill="#9CA3AF"/>
+                    <!-- Rayo Naranja con borde oscuro para contraste -->
+                    <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Órbita delantera inferior -->
+                    <path d="M19 72C16 83 36 91 65 88" stroke="#F26522" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            </a>
         </div>
     </header>
 
@@ -238,8 +219,8 @@
                             <h2 class="text-xl font-extrabold text-white mt-0.5">Jorge Huerta Julca</h2>
                             <p class="text-xs text-neutral-400">Gerente General &bull; Representante Legal</p>
                         </div>
-                        <div class="w-12 h-12 rounded-full border-2 border-[#F26522] overflow-hidden shrink-0 bg-neutral-900">
-                            <img src="img/IMG-20261211-WA0000.jpg" alt="Jorge Huerta Julca" class="w-full h-full object-cover object-top">
+                        <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] flex items-center justify-center text-lg shrink-0">
+                            <i class="fas fa-user-tie"></i>
                         </div>
                     </div>
 
