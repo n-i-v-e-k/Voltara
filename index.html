@@ -10,100 +10,134 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: #161616;
-            color: #F3F4F6;
+            background-color: #071926;
+            color: #E6F1F8;
         }
-        .voltara-orange { color: #F26522; }
+        .voltara-orange { color: #F59E0B; }
         .bg-voltara-orange { background-color: #F26522; }
         .border-voltara-orange { border-color: #F26522; }
-        .card-line {
-            position: relative;
+
+        .voltara-card-icon {
+            background-color: rgba(14, 165, 233, 0.14);
+            color: #F59E0B;
+            border: 1px solid rgba(56, 189, 248, 0.28);
         }
-        .card-line::after {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #F26522 0%, #F26522 82%, transparent 82%);
+        .voltara-card:hover .voltara-card-icon,
+        .voltara-card:focus-within .voltara-card-icon,
+        .voltara-card.seleccionada .voltara-card-icon {
+            background-color: #F26522;
+            color: #FFFFFF;
+            border-color: #F59E0B;
+        }
+
+        body.modo-claro .voltara-card-icon {
+            background-color: #08202E;
+            color: #F26522;
+            border-color: #08202E;
+        }
+        body.modo-claro .voltara-card:hover .voltara-card-icon,
+        body.modo-claro .voltara-card:focus-within .voltara-card-icon,
+        body.modo-claro .voltara-card.seleccionada .voltara-card-icon {
+            background-color: #F26522;
+            color: #FFFFFF;
+            border-color: #F26522;
+        }
+
+        .hero-bg-imagen {
+            background-image: linear-gradient(115deg, rgba(5, 21, 33, 0.94) 0%, rgba(8, 38, 58, 0.84) 55%, rgba(11, 110, 132, 0.45) 100%),
+                              url("1000078685.jpg");
+            background-size: cover;
+            background-position: center right;
         }
     </style>
 </head>
 <body class="antialiased selection:bg-[#F26522] selection:text-white">
 
     <!-- Fondo oscuro del menú lateral -->
-    <div id="menu-backdrop" onclick="cerrarMenuLateral()" class="fixed inset-0 z-[60] hidden bg-black/75 backdrop-blur-xs transition-opacity"></div>
+    <div id="menu-backdrop" onclick="cerrarMenuLateral()" class="fixed inset-0 z-[60] hidden bg-black/65 backdrop-blur-xs transition-opacity"></div>
 
     <!-- Menú Desplegable Lateral Izquierdo -->
-    <aside id="menu-lateral" class="fixed top-0 left-0 z-[70] h-full w-72 bg-[#121212] border-r border-neutral-800 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
+    <aside id="menu-lateral" class="fixed top-0 left-0 z-[70] h-full w-72 bg-[#091F30] border-r border-sky-400/20 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between">
         <div>
-            <!-- Encabezado del menú lateral -->
-            <div class="px-5 py-4 border-b border-neutral-800 flex items-center justify-between">
+            <div class="px-5 py-4 bg-[#061522] text-white border-b-2 border-[#F26522] flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <svg class="w-9 h-9" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F26522" stroke-width="5.5" stroke-linecap="round"/>
-                        <path d="M27 76V46L37 41V76H27Z" fill="#B8B8B8"/>
+                        <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F59E0B" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M27 76V46L37 41V76H27Z" fill="#94A3B8"/>
                         <path d="M40 76V26L54 19V76H40Z" fill="#FFFFFF"/>
-                        <path d="M57 76V52L66 56V76H57Z" fill="#9CA3AF"/>
-                        <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
-                        <path d="M19 72C16 83 36 91 65 88" stroke="#F26522" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M57 76V52L66 56V76H57Z" fill="#38BDF8"/>
+                        <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M19 72C16 83 36 91 65 88" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
                     </svg>
                     <div>
                         <div class="text-lg font-black tracking-wide leading-none">
-                            <span class="text-white">VOL</span><span class="voltara-orange">TARA</span>
+                            <span class="text-white">VOL</span><span class="text-[#F59E0B]">TARA</span>
                         </div>
-                        <p class="text-[8px] tracking-widest text-neutral-400 font-bold uppercase mt-0.5">Navegación</p>
+                        <p class="text-[8px] tracking-widest text-sky-300 font-bold uppercase mt-0.5">Navegación</p>
                     </div>
                 </div>
 
                 <button type="button" onclick="cerrarMenuLateral()" title="Cerrar menú" aria-label="Cerrar menú"
-                        class="w-9 h-9 rounded-lg bg-neutral-800 hover:bg-[#F26522] text-white flex items-center justify-center transition cursor-pointer">
+                        class="w-9 h-9 rounded-lg bg-[#0D2B42] hover:bg-[#F26522] text-[#F59E0B] hover:text-white flex items-center justify-center transition cursor-pointer">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <!-- Enlaces a todos los apartados -->
             <nav class="p-4 space-y-1.5 text-sm font-semibold">
-                <a href="#" onclick="navegarSeccion('inicio')"
-                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-200 hover:bg-[#1E1E1E] hover:text-[#F26522] transition">
-                    <i class="fas fa-house w-5 text-center text-[#F26522]"></i>
+                <a href="#" onclick="navegarSeccion('inicio')" data-tema-item="nav"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#E6F1F8] hover:bg-sky-900/50 hover:text-[#F59E0B] transition">
+                    <i class="fas fa-house w-5 text-center text-[#F59E0B]"></i>
                     <span>Inicio</span>
                 </a>
-                <a href="#nosotros" onclick="navegarSeccion('nosotros')"
-                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-200 hover:bg-[#1E1E1E] hover:text-[#F26522] transition">
-                    <i class="fas fa-building w-5 text-center text-[#F26522]"></i>
+                <a href="#nosotros" onclick="navegarSeccion('nosotros')" data-tema-item="nav"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#E6F1F8] hover:bg-sky-900/50 hover:text-[#F59E0B] transition">
+                    <i class="fas fa-building w-5 text-center text-[#38BDF8]"></i>
                     <span>Quiénes Somos</span>
                 </a>
-                <a href="#identidad" onclick="navegarSeccion('identidad')"
-                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-200 hover:bg-[#1E1E1E] hover:text-[#F26522] transition">
-                    <i class="fas fa-bullseye w-5 text-center text-[#F26522]"></i>
+                <a href="#identidad" onclick="navegarSeccion('identidad')" data-tema-item="nav"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#E6F1F8] hover:bg-sky-900/50 hover:text-[#F59E0B] transition">
+                    <i class="fas fa-bullseye w-5 text-center text-[#F59E0B]"></i>
                     <span>Visión y Misión</span>
                 </a>
-                <a href="#servicios" onclick="navegarSeccion('servicios')"
-                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-200 hover:bg-[#1E1E1E] hover:text-[#F26522] transition">
-                    <i class="fas fa-bolt w-5 text-center text-[#F26522]"></i>
+                <a href="#servicios" onclick="navegarSeccion('servicios')" data-tema-item="nav"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#E6F1F8] hover:bg-sky-900/50 hover:text-[#F59E0B] transition">
+                    <i class="fas fa-bolt w-5 text-center text-[#F59E0B]"></i>
                     <span>Nuestros Servicios</span>
                 </a>
-                <a href="#compromisos" onclick="navegarSeccion('compromisos')"
-                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-200 hover:bg-[#1E1E1E] hover:text-[#F26522] transition">
-                    <i class="fas fa-shield-halved w-5 text-center text-[#F26522]"></i>
+                <a href="#compromisos" onclick="navegarSeccion('compromisos')" data-tema-item="nav"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#E6F1F8] hover:bg-sky-900/50 hover:text-[#F59E0B] transition">
+                    <i class="fas fa-shield-halved w-5 text-center text-[#38BDF8]"></i>
                     <span>Compromisos</span>
                 </a>
-                <a href="#proyectos" onclick="navegarSeccion('proyectos')"
-                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-200 hover:bg-[#1E1E1E] hover:text-[#F26522] transition">
-                    <i class="fas fa-images w-5 text-center text-[#F26522]"></i>
+                <a href="#proyectos" onclick="navegarSeccion('proyectos')" data-tema-item="nav"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#E6F1F8] hover:bg-sky-900/50 hover:text-[#F59E0B] transition">
+                    <i class="fas fa-images w-5 text-center text-[#F59E0B]"></i>
                     <span>Proyectos Ejecutados</span>
                 </a>
-                <button type="button" onclick="abrirApartadoContactoDesdeMenu()"
-                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-200 hover:bg-[#1E1E1E] hover:text-[#F26522] transition text-left cursor-pointer">
-                    <i class="fas fa-paper-plane w-5 text-center text-[#F26522]"></i>
+                <button type="button" onclick="abrirApartadoContactoDesdeMenu()" data-tema-item="nav"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#E6F1F8] hover:bg-sky-900/50 hover:text-[#F59E0B] transition text-left cursor-pointer">
+                    <i class="fas fa-paper-plane w-5 text-center text-[#F59E0B]"></i>
                     <span>Contacto y Ubicación</span>
                 </button>
             </nav>
+
+            <!-- Switch de modo claro / oscuro -->
+            <div class="px-5 pt-2 pb-4 border-t border-sky-400/20" data-tema-item="switch-box">
+                <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#0D2B42] border border-sky-400/25" data-tema-item="switch-pill">
+                    <span class="text-xs font-bold flex items-center gap-2 text-[#E6F1F8]" data-tema-item="switch-label">
+                        <i id="icono-modo" class="fas fa-sun text-[#F59E0B]"></i>
+                        <span id="texto-modo">Modo Claro</span>
+                    </span>
+                    <button type="button" id="switch-tema" onclick="alternarModoTema()" role="switch" aria-checked="false" aria-label="Cambiar entre modo oscuro y modo claro"
+                            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-sky-700 transition-colors duration-200 ease-in-out focus:outline-none">
+                        <span id="switch-thumb" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[#F59E0B] shadow-sm ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <!-- Accesos directos al pie del menú lateral -->
-        <div class="p-5 border-t border-neutral-800 bg-[#0F0F0F]">
-            <p class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold mb-3">Canales Directos</p>
+        <div class="p-5 border-t border-sky-400/20 bg-[#061522]" data-tema-item="drawer-footer">
+            <p class="text-[11px] uppercase tracking-wider text-sky-300 font-bold mb-3">Canales Directos</p>
             <div class="grid grid-cols-4 gap-2">
                 <a href="https://wa.me/51910068751" target="_blank" title="WhatsApp" aria-label="WhatsApp"
                    class="h-10 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-lg transition">
@@ -114,7 +148,7 @@
                     <i class="fas fa-phone"></i>
                 </a>
                 <a href="mailto:jorgeh0981@gmail.com" title="Correo" aria-label="Correo"
-                   class="h-10 rounded-lg bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white flex items-center justify-center text-base transition">
+                   class="h-10 rounded-lg bg-[#0E3146] hover:bg-[#154563] text-[#38BDF8] flex items-center justify-center text-base transition">
                     <i class="fas fa-envelope"></i>
                 </a>
                 <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" title="LinkedIn" aria-label="LinkedIn"
@@ -126,85 +160,74 @@
     </aside>
 
     <!-- Barra de Navegación -->
-    <header class="sticky top-0 z-50 bg-[#121212]/95 backdrop-blur-md border-b border-neutral-800">
+    <header data-tema-item="header" class="sticky top-0 z-50 bg-[#071926]/95 backdrop-blur-md border-b border-sky-400/20 shadow-md transition-colors">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
-            <!-- Botón Menú Izquierdo -->
-            <div class="flex items-center">
+            <div class="flex items-center gap-2.5">
                 <button type="button" onclick="abrirMenuLateral()" title="Abrir menú de navegación" aria-label="Abrir menú"
-                        class="w-10 h-10 rounded-lg bg-[#1E1E1E] border border-neutral-700 hover:border-[#F26522] text-white hover:text-[#F26522] flex items-center justify-center text-lg transition cursor-pointer">
+                        class="w-10 h-10 rounded-lg bg-[#0D2B42] hover:bg-[#F26522] text-[#F59E0B] hover:text-white border border-sky-400/25 flex items-center justify-center text-lg transition cursor-pointer shadow-xs">
                     <i class="fas fa-bars"></i>
+                </button>
+                <button type="button" id="boton-tema-rapido" onclick="alternarModoTema()" title="Cambiar modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"
+                        class="w-10 h-10 rounded-lg bg-[#0D2B42] hover:bg-sky-900 border border-sky-400/25 hover:border-[#F59E0B] text-[#F59E0B] flex items-center justify-center text-base transition cursor-pointer shadow-xs">
+                    <i id="icono-tema-rapido" class="fas fa-sun"></i>
                 </button>
             </div>
 
-            <!-- Logo en el lado derecho -->
             <a href="#" onclick="cerrarApartadoContacto()" class="flex items-center gap-3 group text-right">
                 <div>
                     <div class="text-2xl md:text-3xl font-black tracking-wide leading-none">
-                        <span class="text-white">VOL</span><span class="voltara-orange">TARA</span>
+                        <span class="voltara-brand-word text-white">VOL</span><span class="text-[#F59E0B]">TARA</span>
                     </div>
-                    <p class="text-[9px] md:text-[10px] tracking-[0.16em] text-neutral-300 font-bold uppercase mt-1">
+                    <p class="voltara-brand-sub text-[9px] md:text-[10px] tracking-[0.16em] text-sky-300 font-bold uppercase mt-1">
                         Ingeniería y Construcción S.A.C.
                     </p>
                 </div>
                 <svg class="w-12 h-12 transition-transform duration-300 group-hover:scale-105 shrink-0" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Órbita trasera -->
-                    <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F26522" stroke-width="5.5" stroke-linecap="round"/>
-                    <!-- Edificio izquierdo (gris claro) -->
-                    <path d="M27 76V46L37 41V76H27Z" fill="#B8B8B8"/>
-                    <!-- Edificio central alto (blanco con ventanas) -->
-                    <path d="M40 76V26L54 19V76H40Z" fill="#FFFFFF"/>
-                    <rect x="43" y="29" width="3" height="4" fill="#161616"/>
-                    <rect x="48" y="27" width="3" height="4" fill="#161616"/>
-                    <rect x="43" y="36" width="3" height="4" fill="#161616"/>
-                    <rect x="48" y="34" width="3" height="4" fill="#161616"/>
-                    <rect x="43" y="43" width="3" height="4" fill="#161616"/>
-                    <rect x="48" y="41" width="3" height="4" fill="#161616"/>
-                    <rect x="43" y="50" width="3" height="4" fill="#161616"/>
-                    <rect x="48" y="48" width="3" height="4" fill="#161616"/>
-                    <!-- Edificio derecho bajo (gris) -->
-                    <path d="M57 76V52L66 56V76H57Z" fill="#9CA3AF"/>
-                    <!-- Rayo Naranja con borde oscuro para contraste -->
-                    <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522" stroke="#161616" stroke-width="2.5" stroke-linejoin="round"/>
-                    <!-- Órbita delantera inferior -->
-                    <path d="M19 72C16 83 36 91 65 88" stroke="#F26522" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F59E0B" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M27 76V46L37 41V76H27Z" fill="#94A3B8"/>
+                    <path class="voltara-svg-building" d="M40 76V26L54 19V76H40Z" fill="#FFFFFF"/>
+                    <rect class="voltara-svg-win" x="43" y="29" width="3" height="4" fill="#071926"/>
+                    <rect class="voltara-svg-win" x="48" y="27" width="3" height="4" fill="#071926"/>
+                    <rect class="voltara-svg-win" x="43" y="36" width="3" height="4" fill="#071926"/>
+                    <rect class="voltara-svg-win" x="48" y="34" width="3" height="4" fill="#071926"/>
+                    <rect class="voltara-svg-win" x="43" y="43" width="3" height="4" fill="#071926"/>
+                    <rect class="voltara-svg-win" x="48" y="41" width="3" height="4" fill="#071926"/>
+                    <rect class="voltara-svg-win" x="43" y="50" width="3" height="4" fill="#071926"/>
+                    <rect class="voltara-svg-win" x="48" y="48" width="3" height="4" fill="#071926"/>
+                    <path d="M57 76V52L66 56V76H57Z" fill="#38BDF8"/>
+                    <path class="voltara-svg-bolt" d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M19 72C16 83 36 91 65 88" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
                 </svg>
             </a>
         </div>
     </header>
 
-    <!-- Feed principal de la página -->
     <main id="feed-principal">
 
-    <!-- Hero principal con marca de agua -->
-    <section class="relative py-20 md:py-28 px-4 overflow-hidden bg-gradient-to-br from-[#202020] via-[#161616] to-[#101010] border-b-4 border-voltara-orange">
-        <!-- Marca de agua -->
-        <svg class="absolute -right-16 -bottom-16 w-[460px] h-[460px] opacity-[0.07] pointer-events-none" viewBox="0 0 120 110" fill="none">
-            <path d="M22 68C12 75 20 88 56 88C92 88 106 72 95 60" stroke="#F26522" stroke-width="6" stroke-linecap="round"/>
-            <path d="M27 76V46L37 41V76H27Z" fill="#F26522"/>
-            <path d="M40 76V26L54 19V76H40Z" fill="#F26522"/>
-            <path d="M57 76V52L66 56V76H57Z" fill="#F26522"/>
-            <path d="M84 14L50 56H67L46 98L92 50H73L84 14Z" fill="#F26522"/>
-        </svg>
+    <!-- Hero principal con imagen de fondo -->
+    <section data-tema-item="hero" class="hero-bg-imagen relative py-20 md:py-28 px-4 overflow-hidden border-b-4 border-voltara-orange transition-colors">
+        <div class="voltara-hero-overlay absolute inset-0 bg-gradient-to-r from-[#051521]/95 via-[#08263A]/85 to-[#0B6E84]/45 pointer-events-none"></div>
+        <div class="voltara-hero-glow absolute inset-0 bg-gradient-to-t from-[#071926]/85 via-transparent to-[#F59E0B]/15 pointer-events-none"></div>
 
         <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center relative z-10">
             <div class="md:col-span-7">
-                <div class="inline-flex items-center gap-2 bg-[#F26522]/10 border border-[#F26522]/30 text-[#F26522] text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-5">
-                    <i class="fas fa-location-dot"></i> Sede en Los Olivos &bull; Lima Metropolitana
+                <div class="inline-flex items-center gap-2 bg-[#092133]/95 text-sky-200 border border-sky-400/30 border-l-4 border-l-[#F59E0B] text-xs font-bold px-3.5 py-1.5 rounded-r-full uppercase tracking-wider mb-5 shadow-sm">
+                    <i class="fas fa-location-dot text-[#F59E0B]"></i> Sede en Los Olivos &bull; Lima Metropolitana
                 </div>
                 <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
-                    Ingeniería eléctrica con <span class="voltara-orange">visión de futuro</span>
+                    Ingeniería eléctrica con <span class="bg-gradient-to-r from-[#F59E0B] via-[#F26522] to-amber-300 bg-clip-text text-transparent">visión de futuro</span>
                 </h1>
-                <p class="text-sm font-bold uppercase tracking-widest text-[#F26522] mb-5">
+                <p class="text-sm font-bold uppercase tracking-widest text-[#38BDF8] mb-5">
                     Energía que construye confianza y desarrollo
                 </p>
-                <p class="text-neutral-300 text-lg mb-8 leading-relaxed">
+                <p class="text-sky-100/90 text-lg mb-8 leading-relaxed">
                     Especialistas en ingeniería eléctrica, ejecución de proyectos electromecánicos y construcción civil con soluciones llave en mano para los sectores industrial, comercial, energético, minero e infraestructura en Lima.
                 </p>
                 <div class="flex flex-wrap items-center gap-4">
-                    <a href="#servicios" class="bg-voltara-orange hover:bg-orange-600 text-white px-7 py-3.5 rounded-lg font-bold transition shadow-lg shadow-orange-600/20">
+                    <a href="#servicios" class="bg-gradient-to-r from-[#F26522] to-[#F59E0B] hover:from-orange-600 hover:to-amber-500 text-white px-7 py-3.5 rounded-lg font-bold transition shadow-lg shadow-orange-600/30">
                         Nuestros Servicios
                     </a>
-                    <a href="#proyectos" class="bg-[#242424] hover:bg-neutral-800 border border-neutral-700 text-white px-7 py-3.5 rounded-lg font-bold transition">
+                    <a href="#proyectos" class="bg-[#092234]/90 hover:bg-[#0E334E] text-[#38BDF8] border border-sky-400/35 px-7 py-3.5 rounded-lg font-bold transition shadow-sm">
                         Ver Proyectos
                     </a>
                 </div>
@@ -212,49 +235,48 @@
 
             <!-- Tarjeta de Contacto Directo -->
             <div class="md:col-span-5">
-                <div class="bg-[#1E1E1E] border border-neutral-700/80 rounded-2xl p-7 shadow-2xl">
-                    <div class="pb-4 mb-5 border-b border-neutral-700 flex items-center justify-between">
+                <div data-tema-item="card" class="voltara-card bg-[#0A2235]/92 backdrop-blur-xs border border-sky-400/25 border-t-4 border-t-[#F59E0B] rounded-2xl p-7 shadow-2xl transition-colors">
+                    <div class="pb-4 mb-5 border-b border-sky-400/20 flex items-center justify-between" data-tema-item="divider">
                         <div>
-                            <span class="text-xs uppercase tracking-widest text-[#F26522] font-bold">Contacto Directo</span>
-                            <h2 class="text-xl font-extrabold text-white mt-0.5">Jorge Huerta Julca</h2>
-                            <p class="text-xs text-neutral-400">Gerente General &bull; Representante Legal</p>
+                            <span class="text-xs uppercase tracking-widest text-[#F59E0B] font-bold">Contacto Directo</span>
+                            <h2 class="voltara-heading text-xl font-extrabold text-white mt-0.5">Jorge Huerta Julca</h2>
+                            <p class="voltara-muted text-xs text-sky-300">Gerente General &bull; Representante Legal</p>
                         </div>
-                        <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] flex items-center justify-center text-lg shrink-0">
+                        <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                             <i class="fas fa-user-tie"></i>
                         </div>
                     </div>
 
-                    <div class="space-y-3 text-sm text-neutral-300 mb-6">
+                    <div class="voltara-body-text space-y-3 text-sm text-sky-100 mb-6">
                         <div class="flex items-center gap-3">
-                            <i class="fas fa-phone text-[#F26522] w-4 text-center"></i>
-                            <span class="font-semibold text-white">910 068 751</span>
+                            <i class="fas fa-phone text-[#F59E0B] w-4 text-center"></i>
+                            <span class="voltara-heading font-semibold text-white">910 068 751</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <i class="fas fa-envelope text-[#F26522] w-4 text-center"></i>
-                            <span class="font-semibold text-white break-all">jorgeh0981@gmail.com</span>
+                            <i class="fas fa-envelope text-[#38BDF8] w-4 text-center"></i>
+                            <span class="voltara-heading font-semibold text-white break-all">jorgeh0981@gmail.com</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <i class="fas fa-map-marker-alt text-[#F26522] w-4 text-center"></i>
+                            <i class="fas fa-map-marker-alt text-[#F59E0B] w-4 text-center"></i>
                             <span>Los Olivos, Lima Metropolitana</span>
                         </div>
                     </div>
 
-                    <!-- Botones de Acción -->
                     <div class="grid grid-cols-4 gap-3 pt-2">
                         <a href="https://wa.me/51910068751" target="_blank" title="Escribir por WhatsApp" aria-label="WhatsApp"
-                           class="h-12 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-2xl transition shadow-md">
+                           class="h-12 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-2xl transition shadow-xs">
                             <i class="fab fa-whatsapp"></i>
                         </a>
                         <a href="tel:+51910068751" title="Llamar al 910 068 751" aria-label="Llamar"
-                           class="h-12 rounded-xl bg-[#F26522] hover:bg-orange-600 text-white flex items-center justify-center text-xl transition shadow-md">
+                           class="h-12 rounded-xl bg-[#F26522] hover:bg-orange-600 text-white flex items-center justify-center text-xl transition shadow-xs">
                             <i class="fas fa-phone"></i>
                         </a>
                         <a href="mailto:jorgeh0981@gmail.com" title="Enviar correo" aria-label="Correo"
-                           class="h-12 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white flex items-center justify-center text-xl transition shadow-md">
+                           class="h-12 rounded-xl bg-[#0D2E46] hover:bg-[#134061] text-[#38BDF8] border border-sky-400/25 flex items-center justify-center text-xl transition shadow-xs">
                             <i class="fas fa-envelope"></i>
                         </a>
                         <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" title="Ver perfil de LinkedIn" aria-label="LinkedIn"
-                           class="h-12 rounded-xl bg-[#0A66C2] hover:bg-[#08529c] text-white flex items-center justify-center text-xl transition shadow-md">
+                           class="h-12 rounded-xl bg-[#0A66C2] hover:bg-[#08529c] text-white flex items-center justify-center text-xl transition shadow-xs">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                     </div>
@@ -264,74 +286,84 @@
     </section>
 
     <!-- Quiénes Somos, Visión, Misión y Valores -->
-    <section id="nosotros" class="py-20 px-4 max-w-6xl mx-auto border-b border-neutral-800">
+    <section id="nosotros" data-tema-item="section-border" class="py-20 px-4 max-w-6xl mx-auto border-b border-sky-400/15 transition-colors">
         <div class="mb-12">
-            <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Identidad Corporativa</p>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-white">Quiénes Somos</h2>
-            <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
+            <p class="text-[#F59E0B] font-bold text-sm uppercase tracking-wider mb-1">Identidad Corporativa</p>
+            <h2 class="voltara-heading text-3xl md:text-4xl font-extrabold text-white">Quiénes Somos</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-[#F26522] to-[#38BDF8] mt-4 rounded"></div>
         </div>
 
-        <div class="bg-[#1F1F1F] border border-neutral-800 rounded-2xl p-7 md:p-9 mb-8">
-            <p class="text-neutral-200 text-base leading-relaxed mb-4">
-                En <strong class="text-white">Voltara Ingeniería y Construcción S.A.C.</strong> brindamos servicios eléctricos integrales con altos estándares de calidad, seguridad y eficiencia, adaptados minuciosamente a las necesidades de cada cliente.
+        <div data-tema-item="about-box" class="bg-[#0B2236] border border-sky-400/20 border-l-4 border-l-[#38BDF8] rounded-2xl p-7 md:p-9 mb-8 shadow-md transition-colors">
+            <p class="voltara-about-p1 text-sky-100 text-base leading-relaxed mb-4">
+                En <strong class="voltara-heading text-[#F59E0B]">Voltara Ingeniería y Construcción S.A.C.</strong> brindamos servicios eléctricos integrales con altos estándares de calidad, seguridad y eficiencia, adaptados minuciosamente a las necesidades de cada cliente.
             </p>
-            <p class="text-neutral-400 text-sm md:text-base leading-relaxed">
+            <p class="voltara-lead text-sky-200/80 text-sm md:text-base leading-relaxed">
                 Somos una empresa peruana especializada en ingeniería eléctrica y ejecución de proyectos electromecánicos para los sectores industrial, comercial, energético, minero e infraestructura. Desarrollamos proyectos llave en mano, asegurando el cumplimiento estricto de las exigencias técnicas, normativas y legales del mercado nacional.
             </p>
         </div>
 
-        <!-- Visión y Misión -->
         <div id="identidad" class="grid md:grid-cols-2 gap-7 mb-10 scroll-mt-24">
-            <div class="bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] p-7 rounded-2xl transition">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-2xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 rounded-xl bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] flex items-center justify-center text-lg">
+                    <div class="voltara-card-icon w-11 h-11 rounded-xl flex items-center justify-center text-lg transition-colors">
                         <i class="fas fa-eye"></i>
                     </div>
-                    <h3 class="text-xl font-extrabold text-white">Nuestra Visión</h3>
+                    <h3 class="voltara-heading text-xl font-extrabold text-white">Nuestra Visión</h3>
                 </div>
-                <p class="text-neutral-300 text-sm leading-relaxed">
+                <p class="voltara-lead text-sky-200/80 text-sm leading-relaxed">
                     Queremos crecer contigo y ser la empresa de ingeniería y construcción más respetada y elegida del norte de Lima, reconocida a nivel nacional por nuestra excelencia técnica, solidez y el trato humano que nos distingue.
                 </p>
             </div>
 
-            <div class="bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] p-7 rounded-2xl transition">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-2xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 rounded-xl bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] flex items-center justify-center text-lg">
+                    <div class="voltara-card-icon w-11 h-11 rounded-xl flex items-center justify-center text-lg transition-colors">
                         <i class="fas fa-bullseye"></i>
                     </div>
-                    <h3 class="text-xl font-extrabold text-white">Nuestra Misión</h3>
+                    <h3 class="voltara-heading text-xl font-extrabold text-white">Nuestra Misión</h3>
                 </div>
-                <p class="text-neutral-300 text-sm leading-relaxed">
-                    Brindar soluciones integrales en ingeniería eléctrica y construcción civil mediante servicios de alta calidad, contribuyendo de forma sostenible al desarrollo técnico y operativo de nuestros clientes. No solo instalamos cables ni levantamos muros. <strong class="text-white">Construimos tranquilidad.</strong>
+                <p class="voltara-lead text-sky-200/80 text-sm leading-relaxed">
+                    Brindar soluciones integrales en ingeniería eléctrica y construcción civil mediante servicios de alta calidad, contribuyendo de forma sostenible al desarrollo técnico y operativo de nuestros clientes. No solo instalamos cables ni levantamos muros. <strong class="voltara-heading text-[#F59E0B]">Construimos tranquilidad.</strong>
                 </p>
             </div>
         </div>
 
-        <!-- Valores de Marca -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-[#181818] border border-neutral-800 p-5 rounded-xl">
-                <h4 class="text-[#F26522] font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-shield-halved mr-1.5"></i>Seguridad
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] border-b-4 border-b-[#F59E0B] p-5 rounded-xl shadow-md transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2 text-white">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-shield-halved"></i>
+                    </span>
+                    <span>Seguridad</span>
                 </h4>
-                <p class="text-xs text-neutral-400 leading-relaxed">Cero incidentes mediante estrictos protocolos SST.</p>
+                <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Cero incidentes mediante estrictos protocolos SST.</p>
             </div>
-            <div class="bg-[#181818] border border-neutral-800 p-5 rounded-xl">
-                <h4 class="text-[#F26522] font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-award mr-1.5"></i>Calidad
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] border-b-4 border-b-[#38BDF8] p-5 rounded-xl shadow-md transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2 text-white">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-award"></i>
+                    </span>
+                    <span>Calidad</span>
                 </h4>
-                <p class="text-xs text-neutral-400 leading-relaxed">Materiales de primera línea y mano de obra de alta precisión.</p>
+                <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Materiales de primera línea y mano de obra de alta precisión.</p>
             </div>
-            <div class="bg-[#181818] border border-neutral-800 p-5 rounded-xl">
-                <h4 class="text-[#F26522] font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-gauge-high mr-1.5"></i>Eficiencia
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] border-b-4 border-b-[#F59E0B] p-5 rounded-xl shadow-md transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2 text-white">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-gauge-high"></i>
+                    </span>
+                    <span>Eficiencia</span>
                 </h4>
-                <p class="text-xs text-neutral-400 leading-relaxed">Máximo aprovechamiento energético y de recursos.</p>
+                <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Máximo aprovechamiento energético y de recursos.</p>
             </div>
-            <div class="bg-[#181818] border border-neutral-800 p-5 rounded-xl">
-                <h4 class="text-[#F26522] font-extrabold text-sm uppercase tracking-wider mb-1.5">
-                    <i class="fas fa-handshake mr-1.5"></i>Compromiso
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] border-b-4 border-b-[#38BDF8] p-5 rounded-xl shadow-md transition cursor-pointer">
+                <h4 class="voltara-heading font-extrabold text-sm uppercase tracking-wider mb-2 flex items-center gap-2 text-white">
+                    <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                        <i class="fas fa-handshake"></i>
+                    </span>
+                    <span>Compromiso</span>
                 </h4>
-                <p class="text-xs text-neutral-400 leading-relaxed">Alianza estratégica para el éxito de su inversión.</p>
+                <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Alianza estratégica para el éxito de su inversión.</p>
             </div>
         </div>
     </section>
@@ -339,135 +371,124 @@
     <!-- Servicios -->
     <section id="servicios" class="py-20 px-4 max-w-6xl mx-auto">
         <div class="mb-14">
-            <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Soluciones Integrales</p>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-white">Nuestros Servicios</h2>
-            <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
+            <p class="text-[#38BDF8] font-bold text-sm uppercase tracking-wider mb-1">Soluciones Integrales</p>
+            <h2 class="voltara-heading text-3xl md:text-4xl font-extrabold text-white">Nuestros Servicios</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-[#F26522] to-[#38BDF8] mt-4 rounded"></div>
         </div>
 
-        <!-- Ingeniería Eléctrica Detallada -->
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7 mb-10">
-            <!-- Servicio 1: Montaje de Subestaciones Eléctricas -->
-            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-plug-circle-bolt"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Montaje de Subestaciones Eléctricas</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Montaje de Subestaciones Eléctricas</h3>
                 </div>
-                <p class="text-neutral-400 text-xs md:text-sm leading-relaxed">
+                <p class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed">
                     Proyectos de construcción, montaje y ampliación de subestaciones de distribución y potencia. Incluye instalación de transformadores (secos y en aceite), interruptores, seccionadores, barras y sistemas auxiliares.
                 </p>
             </div>
 
-            <!-- Servicio 2: Celdas de Media Tensión e Infraestructura -->
-            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-bolt"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Celdas de Media Tensión e Infraestructura</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Celdas de Media Tensión e Infraestructura</h3>
                 </div>
-                <p class="text-neutral-400 text-xs md:text-sm leading-relaxed">
+                <p class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed">
                     Alineamiento, conexionado, pruebas técnicas y puesta en servicio de celdas de media tensión para complejos sistemas industriales y comerciales.
                 </p>
             </div>
 
-            <!-- Servicio 3: Instalaciones Eléctricas Técnicas -->
-            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-drafting-compass"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Instalaciones Eléctricas Técnicas</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Instalaciones Eléctricas Técnicas</h3>
                 </div>
-                <p class="text-neutral-400 text-xs md:text-sm leading-relaxed">
+                <p class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed">
                     Diseño, planos, memorias de cálculo y ejecución de instalaciones nuevas, así como ampliación o modificación de sistemas existentes en entornos residenciales, comerciales e industriales.
                 </p>
             </div>
 
-            <!-- Servicio 4: Seguridad, Canalizaciones y Tendido -->
-            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-cable-car"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Seguridad, Canalizaciones y Tendido</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Seguridad, Canalizaciones y Tendido</h3>
                 </div>
-                <ul class="text-neutral-400 text-xs md:text-sm leading-relaxed space-y-1.5 list-disc list-inside">
+                <ul class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed space-y-1.5 list-disc list-inside">
                     <li>Medición y ejecución de pozos a tierra y pruebas de megado (aislamiento).</li>
                     <li>Bandejas portacables, tuberías Conduit (EMT, IMC), PVC y bancoductos.</li>
                     <li>Cableado de media/baja tensión, control e instrumentación.</li>
                 </ul>
             </div>
 
-            <!-- Servicio 5: Automatización Industrial y Tableros -->
-            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-microchip"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Automatización Industrial y Tableros</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Automatización Industrial y Tableros</h3>
                 </div>
-                <p class="text-neutral-400 text-xs md:text-sm leading-relaxed">
+                <p class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed">
                     Fabricación, montaje y conexionado de tableros generales, CCM y tableros de distribución. Integración de PLC, HMI, variadores de velocidad y sistemas SCADA.
                 </p>
             </div>
 
-            <!-- Servicio 6: Mantenimiento y Eficiencia Energética -->
-            <div class="bg-[#1F1F1F] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-lightbulb"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Mantenimiento y Eficiencia Energética</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Mantenimiento y Eficiencia Energética</h3>
                 </div>
-                <ul class="text-neutral-400 text-xs md:text-sm leading-relaxed space-y-1.5 list-disc list-inside">
+                <ul class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed space-y-1.5 list-disc list-inside">
                     <li>Mantenimiento preventivo y correctivo en tableros, subestaciones y puesta a tierra.</li>
                     <li>Optimización lumínica, cálculo de iluminancia (lux) y migración a tecnología LED.</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Construcción Civil y Especialidades Complementarias -->
         <div class="grid md:grid-cols-3 gap-7">
-            <!-- Construcción Civil -->
-            <div class="bg-[#1B1B1B] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card-soft" class="voltara-card bg-[#0A1F31] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-building"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Construcción Civil</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Construcción Civil</h3>
                 </div>
-                <ul class="text-neutral-400 text-xs md:text-sm leading-relaxed space-y-1.5 list-disc list-inside">
-                    <li><strong class="text-neutral-200">Edificaciones:</strong> Viviendas, locales comerciales y obras menores.</li>
-                    <li><strong class="text-neutral-200">Remodelaciones:</strong> Renovaciones integrales o parciales.</li>
-                    <li><strong class="text-neutral-200">Acabados A1:</strong> Pisos, pintura estructural, Drywall y cielorrasos.</li>
-                    <li><strong class="text-neutral-200">Gestión de Proyectos:</strong> Llave en mano.</li>
+                <ul class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed space-y-1.5 list-disc list-inside">
+                    <li><strong class="voltara-substrong text-[#F59E0B]">Edificaciones:</strong> Viviendas, locales comerciales y obras menores.</li>
+                    <li><strong class="voltara-substrong text-[#F59E0B]">Remodelaciones:</strong> Renovaciones integrales o parciales.</li>
+                    <li><strong class="voltara-substrong text-[#F59E0B]">Acabados A1:</strong> Pisos, pintura estructural, Drywall y cielorrasos.</li>
+                    <li><strong class="voltara-substrong text-[#F59E0B]">Gestión de Proyectos:</strong> Llave en mano.</li>
                 </ul>
             </div>
 
-            <!-- Contraincendio -->
-            <div class="bg-[#1B1B1B] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card-soft" class="voltara-card bg-[#0A1F31] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-fire"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Sistema Contraincendio</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Sistema Contraincendio</h3>
                 </div>
-                <p class="text-neutral-400 text-xs md:text-sm leading-relaxed">
+                <p class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed">
                     Detección y alarma contra incendios, sensores, luces de emergencia y redes de protección adaptadas a las exigencias técnicas y normativas vigentes.
                 </p>
             </div>
 
-            <!-- Redes y CCTV -->
-            <div class="bg-[#1B1B1B] border border-neutral-800 hover:border-[#F26522] p-7 rounded-xl transition group">
+            <div onclick="seleccionarTarjeta(this)" data-tema-item="card-soft" class="voltara-card bg-[#0A1F31] border border-sky-400/20 hover:border-[#F59E0B] p-7 rounded-xl transition shadow-md cursor-pointer">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-full bg-[#F26522]/15 border border-[#F26522] text-[#F26522] flex items-center justify-center text-lg shrink-0 group-hover:bg-[#F26522] group-hover:text-white transition">
+                    <div class="voltara-card-icon w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0 transition-colors">
                         <i class="fas fa-video"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">Redes, Cableado y CCTV</h3>
+                    <h3 class="voltara-heading text-lg font-bold text-white leading-snug">Redes, Cableado y CCTV</h3>
                 </div>
-                <p class="text-neutral-400 text-xs md:text-sm leading-relaxed">
+                <p class="voltara-lead text-sky-200/80 text-xs md:text-sm leading-relaxed">
                     Cableado estructurado para datos y comunicaciones, racks, cámaras de videovigilancia CCTV y sistemas de control de acceso para empresas y locales.
                 </p>
             </div>
@@ -475,163 +496,181 @@
     </section>
 
     <!-- Compromisos Contractuales -->
-    <section id="compromisos" class="py-16 px-4 bg-[#181818] border-y border-neutral-800">
+    <section id="compromisos" data-tema-item="commit-section" class="py-16 px-4 bg-[#091E2F] border-y border-sky-400/15 transition-colors">
         <div class="max-w-6xl mx-auto">
             <div class="mb-10">
-                <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Respaldo para su Inversión</p>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-white">Compromisos Contractuales</h2>
+                <p class="text-[#F59E0B] font-bold text-sm uppercase tracking-wider mb-1">Respaldo para su Inversión</p>
+                <h2 class="voltara-heading text-2xl md:text-3xl font-extrabold text-white">Compromisos Contractuales</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#F26522] to-[#38BDF8] mt-3 rounded"></div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div class="bg-[#222222] border border-neutral-800 p-5 rounded-xl">
-                    <h3 class="font-bold text-white text-sm mb-1.5"><i class="fas fa-scale-balanced text-[#F26522] mr-1.5"></i>Normativa Técnica</h3>
-                    <p class="text-xs text-neutral-400 leading-relaxed">Cumplimiento estricto del Código Nacional de Electricidad y normativas vigentes.</p>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0C253B] border border-sky-400/20 hover:border-[#F59E0B] border-t-4 border-t-[#F59E0B] p-5 rounded-xl shadow-md transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-white text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-scale-balanced"></i>
+                        </span>
+                        <span>Normativa Técnica</span>
+                    </h3>
+                    <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Cumplimiento estricto del Código Nacional de Electricidad y normativas vigentes.</p>
                 </div>
-                <div class="bg-[#222222] border border-neutral-800 p-5 rounded-xl">
-                    <h3 class="font-bold text-white text-sm mb-1.5"><i class="fas fa-file-invoice-dollar text-[#F26522] mr-1.5"></i>Transparencia Comercial</h3>
-                    <p class="text-xs text-neutral-400 leading-relaxed">Presupuestos detallados y explicados con claridad, sin costos ocultos.</p>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0C253B] border border-sky-400/20 hover:border-[#F59E0B] border-t-4 border-t-[#38BDF8] p-5 rounded-xl shadow-md transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-white text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </span>
+                        <span>Transparencia Comercial</span>
+                    </h3>
+                    <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Presupuestos detallados y explicados con claridad, sin costos ocultos.</p>
                 </div>
-                <div class="bg-[#222222] border border-neutral-800 p-5 rounded-xl">
-                    <h3 class="font-bold text-white text-sm mb-1.5"><i class="fas fa-clock text-[#F26522] mr-1.5"></i>Puntualidad de Entrega</h3>
-                    <p class="text-xs text-neutral-400 leading-relaxed">Entregas exactas en el plazo pactado para cuidar su tiempo y productividad.</p>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0C253B] border border-sky-400/20 hover:border-[#F59E0B] border-t-4 border-t-[#F59E0B] p-5 rounded-xl shadow-md transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-white text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-clock"></i>
+                        </span>
+                        <span>Puntualidad de Entrega</span>
+                    </h3>
+                    <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Entregas exactas en el plazo pactado para cuidar su tiempo y productividad.</p>
                 </div>
-                <div class="bg-[#222222] border border-neutral-800 p-5 rounded-xl">
-                    <h3 class="font-bold text-white text-sm mb-1.5"><i class="fas fa-file-contract text-[#F26522] mr-1.5"></i>Respaldo Legal</h3>
-                    <p class="text-xs text-neutral-400 leading-relaxed">Facturación electrónica autorizada y emisión de certificados de conformidad eléctrica.</p>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0C253B] border border-sky-400/20 hover:border-[#F59E0B] border-t-4 border-t-[#38BDF8] p-5 rounded-xl shadow-md transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-white text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-file-contract"></i>
+                        </span>
+                        <span>Respaldo Legal</span>
+                    </h3>
+                    <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Facturación electrónica autorizada y emisión de certificados de conformidad eléctrica.</p>
                 </div>
-                <div class="bg-[#222222] border border-neutral-800 p-5 rounded-xl">
-                    <h3 class="font-bold text-white text-sm mb-1.5"><i class="fas fa-broom text-[#F26522] mr-1.5"></i>Respeto al Espacio</h3>
-                    <p class="text-xs text-neutral-400 leading-relaxed">Ejecución bajo estrictas políticas de orden, limpieza y seguridad.</p>
+                <div onclick="seleccionarTarjeta(this)" data-tema-item="card" class="voltara-card bg-[#0C253B] border border-sky-400/20 hover:border-[#F59E0B] border-t-4 border-t-[#F59E0B] p-5 rounded-xl shadow-md transition cursor-pointer">
+                    <h3 class="voltara-heading font-bold text-white text-sm mb-2 flex items-center gap-2">
+                        <span class="voltara-card-icon w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-colors">
+                            <i class="fas fa-broom"></i>
+                        </span>
+                        <span>Respeto al Espacio</span>
+                    </h3>
+                    <p class="voltara-lead text-xs text-sky-200/80 leading-relaxed">Ejecución bajo estrictas políticas de orden, limpieza y seguridad.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Galería de Proyectos -->
-    <section id="proyectos" class="py-20 px-4 bg-[#121212] border-b border-neutral-800">
+    <section id="proyectos" data-tema-item="gallery-section" class="py-20 px-4 bg-[#071926] border-b border-sky-400/15 transition-colors">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                 <div>
-                    <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Portafolio en Lima</p>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Proyectos Ejecutados</h2>
-                    <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
+                    <p class="text-[#F59E0B] font-bold text-sm uppercase tracking-wider mb-1">Portafolio en Lima</p>
+                    <h2 class="voltara-heading text-3xl md:text-4xl font-extrabold text-white">Proyectos Ejecutados</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-[#F26522] to-[#38BDF8] mt-4 rounded"></div>
                 </div>
 
-                <!-- Filtros de Galería -->
                 <div class="flex flex-wrap gap-2 text-xs font-bold" id="filtros">
-                    <button onclick="filtrarProyectos('todos', this)" class="filtro-btn bg-[#F26522] text-white px-4 py-2 rounded-lg transition">Todos</button>
-                    <button onclick="filtrarProyectos('electrico', this)" class="filtro-btn bg-[#1F1F1F] text-neutral-300 hover:text-white px-4 py-2 rounded-lg border border-neutral-800 transition">Media / Baja Tensión</button>
-                    <button onclick="filtrarProyectos('contraincendio', this)" class="filtro-btn bg-[#1F1F1F] text-neutral-300 hover:text-white px-4 py-2 rounded-lg border border-neutral-800 transition">Contraincendio</button>
-                    <button onclick="filtrarProyectos('redes', this)" class="filtro-btn bg-[#1F1F1F] text-neutral-300 hover:text-white px-4 py-2 rounded-lg border border-neutral-800 transition">Redes & CCTV</button>
+                    <button onclick="filtrarProyectos('todos', this)" class="filtro-btn bg-[#F26522] text-white px-4 py-2 rounded-lg transition cursor-pointer">Todos</button>
+                    <button onclick="filtrarProyectos('electrico', this)" class="filtro-btn bg-[#0D2B42] text-sky-200 border border-sky-400/25 hover:bg-[#F26522] hover:text-white px-4 py-2 rounded-lg transition cursor-pointer">Media / Baja Tensión</button>
+                    <button onclick="filtrarProyectos('contraincendio', this)" class="filtro-btn bg-[#0D2B42] text-sky-200 border border-sky-400/25 hover:bg-[#F26522] hover:text-white px-4 py-2 rounded-lg transition cursor-pointer">Contraincendio</button>
+                    <button onclick="filtrarProyectos('redes', this)" class="filtro-btn bg-[#0D2B42] text-sky-200 border border-sky-400/25 hover:bg-[#F26522] hover:text-white px-4 py-2 rounded-lg transition cursor-pointer">Redes & CCTV</button>
                 </div>
             </div>
 
-            <!-- Grid de Fotos -->
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galeria-grid">
-                <!-- Proyecto 1 -->
-                <div onclick="abrirLightbox(this)" data-titulo="Montaje de Tableros Generales" data-desc="Instalación, peinado de cables y balanceo de cargas en planta industrial — Lima." data-img="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=85"
-                     class="proyecto-card electrico bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] rounded-xl overflow-hidden group cursor-pointer transition">
-                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                <div onclick="abrirLightbox(this)" data-tema-item="card" data-titulo="Montaje de Tableros Generales" data-desc="Instalación, peinado de cables y balanceo de cargas en planta industrial — Lima." data-img="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=85"
+                     class="proyecto-card electrico bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] rounded-xl overflow-hidden group cursor-pointer transition shadow-md">
+                    <div class="relative h-56 overflow-hidden bg-[#061522]">
                         <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Tableros Eléctricos" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="absolute top-3 left-3 bg-[#061522]/90 border border-[#F59E0B] text-[#F59E0B] text-[11px] font-bold px-3 py-1 rounded-full">
                             Baja Tensión
                         </span>
-                        <span class="absolute bottom-3 right-3 bg-[#161616]/85 text-white w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] transition">
+                        <span class="absolute bottom-3 right-3 bg-[#061522]/90 text-[#38BDF8] border border-sky-400/30 w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] group-hover:text-white transition">
                             <i class="fas fa-expand"></i>
                         </span>
                     </div>
                     <div class="p-5">
-                        <h3 class="font-bold text-white text-base mb-1">Montaje de Tableros Generales</h3>
-                        <p class="text-xs text-neutral-400">Instalación, peinado de cables y balanceo de cargas en planta industrial — Lima.</p>
+                        <h3 class="voltara-heading font-bold text-white text-base mb-1">Montaje de Tableros Generales</h3>
+                        <p class="voltara-lead text-xs text-sky-200/80">Instalación, peinado de cables y balanceo de cargas en planta industrial — Lima.</p>
                     </div>
                 </div>
 
-                <!-- Proyecto 2 -->
-                <div onclick="abrirLightbox(this)" data-titulo="Mantenimiento de Subestación y Pozo a Tierra" data-desc="Medición de resistividad y mantenimiento preventivo en edificio comercial — Lima." data-img="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85"
-                     class="proyecto-card electrico bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] rounded-xl overflow-hidden group cursor-pointer transition">
-                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                <div onclick="abrirLightbox(this)" data-tema-item="card" data-titulo="Mantenimiento de Subestación y Pozo a Tierra" data-desc="Medición de resistividad y mantenimiento preventivo en edificio comercial — Lima." data-img="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85"
+                     class="proyecto-card electrico bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] rounded-xl overflow-hidden group cursor-pointer transition shadow-md">
+                    <div class="relative h-56 overflow-hidden bg-[#061522]">
                         <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Mantenimiento Media Tensión" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="absolute top-3 left-3 bg-[#061522]/90 border border-[#38BDF8] text-[#38BDF8] text-[11px] font-bold px-3 py-1 rounded-full">
                             Media Tensión
                         </span>
-                        <span class="absolute bottom-3 right-3 bg-[#161616]/85 text-white w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] transition">
+                        <span class="absolute bottom-3 right-3 bg-[#061522]/90 text-[#38BDF8] border border-sky-400/30 w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] group-hover:text-white transition">
                             <i class="fas fa-expand"></i>
                         </span>
                     </div>
                     <div class="p-5">
-                        <h3 class="font-bold text-white text-base mb-1">Mantenimiento de Subestación y Pozo a Tierra</h3>
-                        <p class="text-xs text-neutral-400">Medición de resistividad y mantenimiento preventivo en edificio comercial — Lima.</p>
+                        <h3 class="voltara-heading font-bold text-white text-base mb-1">Mantenimiento de Subestación y Pozo a Tierra</h3>
+                        <p class="voltara-lead text-xs text-sky-200/80">Medición de resistividad y mantenimiento preventivo en edificio comercial — Lima.</p>
                     </div>
                 </div>
 
-                <!-- Proyecto 3 -->
-                <div onclick="abrirLightbox(this)" data-titulo="Detección y Alarma Contraincendio" data-desc="Central direccionable, detectores fotoeléctricos y estaciones manuales — Lima." data-img="https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=1200&q=85"
-                     class="proyecto-card contraincendio bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] rounded-xl overflow-hidden group cursor-pointer transition">
-                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                <div onclick="abrirLightbox(this)" data-tema-item="card" data-titulo="Detección y Alarma Contraincendio" data-desc="Central direccionable, detectores fotoeléctricos y estaciones manuales — Lima." data-img="https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=1200&q=85"
+                     class="proyecto-card contraincendio bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] rounded-xl overflow-hidden group cursor-pointer transition shadow-md">
+                    <div class="relative h-56 overflow-hidden bg-[#061522]">
                         <img src="https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=800&q=80" alt="Sistema Contraincendio" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="absolute top-3 left-3 bg-[#061522]/90 border border-[#F59E0B] text-[#F59E0B] text-[11px] font-bold px-3 py-1 rounded-full">
                             Contraincendio
                         </span>
-                        <span class="absolute bottom-3 right-3 bg-[#161616]/85 text-white w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] transition">
+                        <span class="absolute bottom-3 right-3 bg-[#061522]/90 text-[#38BDF8] border border-sky-400/30 w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] group-hover:text-white transition">
                             <i class="fas fa-expand"></i>
                         </span>
                     </div>
                     <div class="p-5">
-                        <h3 class="font-bold text-white text-base mb-1">Detección y Alarma Contraincendio</h3>
-                        <p class="text-xs text-neutral-400">Central direccionable, detectores fotoeléctricos y estaciones manuales — Lima.</p>
+                        <h3 class="voltara-heading font-bold text-white text-base mb-1">Detección y Alarma Contraincendio</h3>
+                        <p class="voltara-lead text-xs text-sky-200/80">Central direccionable, detectores fotoeléctricos y estaciones manuales — Lima.</p>
                     </div>
                 </div>
 
-                <!-- Proyecto 4 -->
-                <div onclick="abrirLightbox(this)" data-titulo="Gabinete de Comunicaciones y Cableado Cat 6A" data-desc="Implementación de rack de datos y puntos certificados para oficinas — Lima." data-img="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85"
-                     class="proyecto-card redes bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] rounded-xl overflow-hidden group cursor-pointer transition">
-                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                <div onclick="abrirLightbox(this)" data-tema-item="card" data-titulo="Gabinete de Comunicaciones y Cableado Cat 6A" data-desc="Implementación de rack de datos y puntos certificados para oficinas — Lima." data-img="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85"
+                     class="proyecto-card redes bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] rounded-xl overflow-hidden group cursor-pointer transition shadow-md">
+                    <div class="relative h-56 overflow-hidden bg-[#061522]">
                         <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Cableado Estructurado" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="absolute top-3 left-3 bg-[#061522]/90 border border-[#38BDF8] text-[#38BDF8] text-[11px] font-bold px-3 py-1 rounded-full">
                             Redes y Datos
                         </span>
-                        <span class="absolute bottom-3 right-3 bg-[#161616]/85 text-white w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] transition">
+                        <span class="absolute bottom-3 right-3 bg-[#061522]/90 text-[#38BDF8] border border-sky-400/30 w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] group-hover:text-white transition">
                             <i class="fas fa-expand"></i>
                         </span>
                     </div>
                     <div class="p-5">
-                        <h3 class="font-bold text-white text-base mb-1">Gabinete de Comunicaciones y Cableado Cat 6A</h3>
-                        <p class="text-xs text-neutral-400">Implementación de rack de datos y puntos certificados para oficinas — Lima.</p>
+                        <h3 class="voltara-heading font-bold text-white text-base mb-1">Gabinete de Comunicaciones y Cableado Cat 6A</h3>
+                        <p class="voltara-lead text-xs text-sky-200/80">Implementación de rack de datos y puntos certificados para oficinas — Lima.</p>
                     </div>
                 </div>
 
-                <!-- Proyecto 5 -->
-                <div onclick="abrirLightbox(this)" data-titulo="Videovigilancia IP y Control Biométrico" data-desc="Cámaras perimetrales de alta resolución y control de ingreso en almacén — Lima." data-img="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=85"
-                     class="proyecto-card redes bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] rounded-xl overflow-hidden group cursor-pointer transition">
-                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                <div onclick="abrirLightbox(this)" data-tema-item="card" data-titulo="Videovigilancia IP y Control Biométrico" data-desc="Cámaras perimetrales de alta resolución y control de ingreso en almacén — Lima." data-img="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=85"
+                     class="proyecto-card redes bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] rounded-xl overflow-hidden group cursor-pointer transition shadow-md">
+                    <div class="relative h-56 overflow-hidden bg-[#061522]">
                         <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" alt="Sistema CCTV" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="absolute top-3 left-3 bg-[#061522]/90 border border-[#F59E0B] text-[#F59E0B] text-[11px] font-bold px-3 py-1 rounded-full">
                             CCTV y Accesos
                         </span>
-                        <span class="absolute bottom-3 right-3 bg-[#161616]/85 text-white w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] transition">
+                        <span class="absolute bottom-3 right-3 bg-[#061522]/90 text-[#38BDF8] border border-sky-400/30 w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] group-hover:text-white transition">
                             <i class="fas fa-expand"></i>
                         </span>
                     </div>
                     <div class="p-5">
-                        <h3 class="font-bold text-white text-base mb-1">Videovigilancia IP y Control Biométrico</h3>
-                        <p class="text-xs text-neutral-400">Cámaras perimetrales de alta resolución y control de ingreso en almacén — Lima.</p>
+                        <h3 class="voltara-heading font-bold text-white text-base mb-1">Videovigilancia IP y Control Biométrico</h3>
+                        <p class="voltara-lead text-xs text-sky-200/80">Cámaras perimetrales de alta resolución y control de ingreso en almacén — Lima.</p>
                     </div>
                 </div>
 
-                <!-- Proyecto 6 -->
-                <div onclick="abrirLightbox(this)" data-titulo="Canalización y Bandejas Portacables" data-desc="Tendido eléctrico industrial con tubería conduit EMT y bandejas galvanizadas — Lima." data-img="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=85"
-                     class="proyecto-card electrico bg-[#1C1C1C] border border-neutral-800 hover:border-[#F26522] rounded-xl overflow-hidden group cursor-pointer transition">
-                    <div class="relative h-56 overflow-hidden bg-neutral-900">
+                <div onclick="abrirLightbox(this)" data-tema-item="card" data-titulo="Canalización y Bandejas Portacables" data-desc="Tendido eléctrico industrial con tubería conduit EMT y bandejas galvanizadas — Lima." data-img="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=85"
+                     class="proyecto-card electrico bg-[#0B2236] border border-sky-400/20 hover:border-[#F59E0B] rounded-xl overflow-hidden group cursor-pointer transition shadow-md">
+                    <div class="relative h-56 overflow-hidden bg-[#061522]">
                         <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Instalaciones Industriales" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-[#161616]/90 border border-[#F26522] text-[#F26522] text-[11px] font-bold px-3 py-1 rounded-full">
+                        <span class="absolute top-3 left-3 bg-[#061522]/90 border border-[#38BDF8] text-[#38BDF8] text-[11px] font-bold px-3 py-1 rounded-full">
                             Proyectos Eléctricos
                         </span>
-                        <span class="absolute bottom-3 right-3 bg-[#161616]/85 text-white w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] transition">
+                        <span class="absolute bottom-3 right-3 bg-[#061522]/90 text-[#38BDF8] border border-sky-400/30 w-9 h-9 rounded-full flex items-center justify-center text-xs opacity-90 group-hover:bg-[#F26522] group-hover:text-white transition">
                             <i class="fas fa-expand"></i>
                         </span>
                     </div>
                     <div class="p-5">
-                        <h3 class="font-bold text-white text-base mb-1">Canalización y Bandejas Portacables</h3>
-                        <p class="text-xs text-neutral-400">Tendido eléctrico industrial con tubería conduit EMT y bandejas galvanizadas — Lima.</p>
+                        <h3 class="voltara-heading font-bold text-white text-base mb-1">Canalización y Bandejas Portacables</h3>
+                        <p class="voltara-lead text-xs text-sky-200/80">Tendido eléctrico industrial con tubería conduit EMT y bandejas galvanizadas — Lima.</p>
                     </div>
                 </div>
             </div>
@@ -641,53 +680,52 @@
     </main>
 
     <!-- Apartado de Contacto -->
-    <section id="contacto" class="hidden min-h-screen py-16 px-4 bg-[#161616] border-b border-neutral-800">
+    <section id="contacto" data-tema-item="contact-section" class="hidden min-h-screen py-16 px-4 bg-[#071926] border-b border-sky-400/15 transition-colors">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
                 <div>
-                    <p class="text-[#F26522] font-bold text-sm uppercase tracking-wider mb-1">Apartado de Contacto</p>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Contáctanos</h2>
-                    <div class="w-24 h-1 bg-voltara-orange mt-4 rounded"></div>
+                    <p class="text-[#F59E0B] font-bold text-sm uppercase tracking-wider mb-1">Apartado de Contacto</p>
+                    <h2 class="voltara-heading text-3xl md:text-4xl font-extrabold text-white">Contáctanos</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-[#F26522] to-[#38BDF8] mt-4 rounded"></div>
                 </div>
 
                 <button type="button" onclick="cerrarApartadoContacto()"
-                        class="self-start sm:self-auto bg-[#1E1E1E] hover:bg-neutral-800 border border-neutral-700 hover:border-[#F26522] text-white px-5 py-2.5 rounded-lg font-bold text-sm transition flex items-center gap-2 cursor-pointer">
-                    <i class="fas fa-arrow-left text-[#F26522]"></i> Volver al Inicio
+                        class="self-start sm:self-auto bg-[#0D2B42] hover:bg-[#F26522] text-white border border-sky-400/25 px-5 py-2.5 rounded-lg font-bold text-sm transition flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-arrow-left text-[#F59E0B]"></i> Volver al Inicio
                 </button>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
-                <!-- Formulario de Contacto -->
-                <div class="lg:col-span-6 bg-[#1E1E1E] border border-neutral-800 rounded-2xl p-7 md:p-8 shadow-xl">
-                    <h3 class="text-xl font-extrabold text-white mb-2">Envíanos tu consulta</h3>
-                    <p class="text-xs md:text-sm text-neutral-400 mb-6">
+                <div data-tema-item="card" class="lg:col-span-6 bg-[#0B2236] border border-sky-400/20 border-t-4 border-t-[#F59E0B] rounded-2xl p-7 md:p-8 shadow-lg transition-colors">
+                    <h3 class="voltara-heading text-xl font-extrabold text-white mb-2">Envíanos tu consulta</h3>
+                    <p class="voltara-lead text-xs md:text-sm text-sky-200/80 mb-6">
                         Completa tus datos y te responderemos a la brevedad para coordinar una visita técnica o preparar tu presupuesto sin compromiso.
                     </p>
 
                     <form id="contact-form" onsubmit="enviarFormulario(event)" class="space-y-4">
                         <div>
-                            <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Nombre completo *</label>
-                            <input type="text" id="nombre" name="nombre" required placeholder="Ej. Carlos Mendoza"
-                                   class="w-full px-4 py-3 rounded-lg bg-[#141414] border border-neutral-700 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-[#F26522] transition">
+                            <label for="nombre" class="voltara-label block text-xs font-bold uppercase tracking-wider text-sky-200 mb-1.5">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Ej. Carlos Mendoza" data-tema-item="input"
+                                   class="w-full px-4 py-3 rounded-lg bg-[#061522] border border-sky-400/25 text-white text-sm placeholder-sky-400/50 focus:outline-none focus:border-[#F59E0B] transition">
                         </div>
 
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="correo" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Correo electrónico *</label>
-                                <input type="email" id="correo" name="correo" required placeholder="correo@empresa.com"
-                                       class="w-full px-4 py-3 rounded-lg bg-[#141414] border border-neutral-700 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-[#F26522] transition">
+                                <label for="correo" class="voltara-label block text-xs font-bold uppercase tracking-wider text-sky-200 mb-1.5">Correo electrónico *</label>
+                                <input type="email" id="correo" name="correo" required placeholder="correo@empresa.com" data-tema-item="input"
+                                       class="w-full px-4 py-3 rounded-lg bg-[#061522] border border-sky-400/25 text-white text-sm placeholder-sky-400/50 focus:outline-none focus:border-[#F59E0B] transition">
                             </div>
                             <div>
-                                <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Teléfono / WhatsApp</label>
-                                <input type="tel" id="telefono" name="telefono" placeholder="999 999 999"
-                                       class="w-full px-4 py-3 rounded-lg bg-[#141414] border border-neutral-700 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-[#F26522] transition">
+                                <label for="telefono" class="voltara-label block text-xs font-bold uppercase tracking-wider text-sky-200 mb-1.5">Teléfono / WhatsApp</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="999 999 999" data-tema-item="input"
+                                       class="w-full px-4 py-3 rounded-lg bg-[#061522] border border-sky-400/25 text-white text-sm placeholder-sky-400/50 focus:outline-none focus:border-[#F59E0B] transition">
                             </div>
                         </div>
 
                         <div>
-                            <label for="servicio" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Especialidad de interés</label>
-                            <select id="servicio" name="servicio"
-                                    class="w-full px-4 py-3 rounded-lg bg-[#141414] border border-neutral-700 text-white text-sm focus:outline-none focus:border-[#F26522] transition">
+                            <label for="servicio" class="voltara-label block text-xs font-bold uppercase tracking-wider text-sky-200 mb-1.5">Especialidad de interés</label>
+                            <select id="servicio" name="servicio" data-tema-item="input"
+                                    class="w-full px-4 py-3 rounded-lg bg-[#061522] border border-sky-400/25 text-white text-sm focus:outline-none focus:border-[#F59E0B] transition">
                                 <option value="Sistemas eléctricos en media y baja tensión">Sistemas eléctricos en media y baja tensión</option>
                                 <option value="Montaje de subestaciones y celdas MT">Montaje de subestaciones y celdas MT</option>
                                 <option value="Automatización industrial y tableros">Automatización industrial y tableros</option>
@@ -699,100 +737,97 @@
                         </div>
 
                         <div>
-                            <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1.5">Mensaje *</label>
-                            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos brevemente sobre tu proyecto, ubicación en Lima o requerimiento técnico..."
-                                      class="w-full px-4 py-3 rounded-lg bg-[#141414] border border-neutral-700 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-[#F26522] transition"></textarea>
+                            <label for="mensaje" class="voltara-label block text-xs font-bold uppercase tracking-wider text-sky-200 mb-1.5">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos brevemente sobre tu proyecto, ubicación en Lima o requerimiento técnico..." data-tema-item="input"
+                                      class="w-full px-4 py-3 rounded-lg bg-[#061522] border border-sky-400/25 text-white text-sm placeholder-sky-400/50 focus:outline-none focus:border-[#F59E0B] transition"></textarea>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-3 pt-2">
                             <button type="submit"
-                                    class="bg-voltara-orange hover:bg-orange-600 text-white font-bold text-sm px-6 py-3.5 rounded-lg transition shadow-lg shadow-orange-600/20 flex items-center gap-2 cursor-pointer">
+                                    class="bg-gradient-to-r from-[#F26522] to-[#F59E0B] hover:from-orange-600 hover:to-amber-500 text-white font-bold text-sm px-6 py-3.5 rounded-lg transition shadow-md shadow-orange-600/25 flex items-center gap-2 cursor-pointer">
                                 <i class="fas fa-paper-plane"></i> Enviar Mensaje
                             </button>
                             <button type="button" onclick="enviarPorWhatsApp()"
-                                    class="bg-[#25D366]/15 hover:bg-[#25D366] border border-[#25D366]/40 text-[#25D366] hover:text-white font-bold text-sm px-5 py-3.5 rounded-lg transition flex items-center gap-2 cursor-pointer">
+                                    class="bg-[#0D2B42] hover:bg-[#25D366] text-white border border-sky-400/25 font-bold text-sm px-5 py-3.5 rounded-lg transition flex items-center gap-2 cursor-pointer">
                                 <i class="fab fa-whatsapp text-lg"></i> Enviar por WhatsApp
                             </button>
                         </div>
 
-                        <p id="form-estado" class="hidden text-xs font-semibold text-[#25D366] pt-1"></p>
+                        <p id="form-estado" class="hidden text-xs font-bold text-emerald-400 pt-1"></p>
                     </form>
                 </div>
 
-                <!-- Datos Adicionales + Ubicación Google Maps -->
                 <div class="lg:col-span-6 space-y-6">
-                    <!-- Tarjeta de Información Corporativa -->
-                    <div class="bg-[#1E1E1E] border border-neutral-800 rounded-2xl p-7">
-                        <h3 class="text-lg font-extrabold text-white mb-4">Información de Atención</h3>
+                    <div data-tema-item="card" class="voltara-card bg-[#0B2236] border border-sky-400/20 border-t-4 border-t-[#38BDF8] rounded-2xl p-7 shadow-lg transition-colors">
+                        <h3 class="voltara-heading text-lg font-extrabold text-white mb-4">Información de Atención</h3>
                         <div class="grid sm:grid-cols-2 gap-4 text-xs md:text-sm">
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#F26522]/15 text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-user-tie"></i>
                                 </div>
                                 <div>
-                                    <p class="text-neutral-400 text-xs">Gerente General</p>
-                                    <p class="text-white font-bold">Jorge Huerta Julca</p>
+                                    <p class="voltara-muted text-sky-300 text-xs">Gerente General</p>
+                                    <p class="voltara-heading text-white font-bold">Jorge Huerta Julca</p>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#F26522]/15 text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-phone"></i>
                                 </div>
                                 <div>
-                                    <p class="text-neutral-400 text-xs">Celular Corporativo</p>
-                                    <p class="text-white font-bold">+51 910 068 751</p>
+                                    <p class="voltara-muted text-sky-300 text-xs">Celular Corporativo</p>
+                                    <p class="voltara-heading text-white font-bold">+51 910 068 751</p>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#F26522]/15 text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-envelope"></i>
                                 </div>
                                 <div>
-                                    <p class="text-neutral-400 text-xs">Correos de Operaciones</p>
-                                    <p class="text-white font-semibold break-all">jorgeh0981@gmail.com</p>
-                                    <p class="text-neutral-300 text-xs break-all">voltara.correos@gmail.com</p>
+                                    <p class="voltara-muted text-sky-300 text-xs">Correos de Operaciones</p>
+                                    <p class="voltara-heading text-white font-semibold break-all">jorgeh0981@gmail.com</p>
+                                    <p class="voltara-lead text-sky-200/75 text-xs break-all">voltara.correos@gmail.com</p>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-[#F26522]/15 text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-clock"></i>
                                 </div>
                                 <div>
-                                    <p class="text-neutral-400 text-xs">Horario de Atención</p>
-                                    <p class="text-white font-semibold">Lun - Sáb: 8:00 a.m. - 6:00 p.m.</p>
-                                    <p class="text-neutral-400 text-xs">Emergencias técnicas previa coordinación</p>
+                                    <p class="voltara-muted text-sky-300 text-xs">Horario de Atención</p>
+                                    <p class="voltara-heading text-white font-semibold">Lun - Sáb: 8:00 a.m. - 6:00 p.m.</p>
+                                    <p class="voltara-muted text-sky-300 text-xs">Emergencias técnicas previa coordinación</p>
                                 </div>
                             </div>
 
-                            <div class="sm:col-span-2 flex items-start gap-3 pt-2 border-t border-neutral-800">
-                                <div class="w-9 h-9 rounded-lg bg-[#F26522]/15 text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
+                            <div data-tema-item="divider" class="sm:col-span-2 flex items-start gap-3 pt-3 border-t border-sky-400/20">
+                                <div class="voltara-card-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                                     <i class="fas fa-location-dot"></i>
                                 </div>
                                 <div>
-                                    <p class="text-neutral-400 text-xs">Sede y Cobertura</p>
-                                    <p class="text-white font-semibold">Sede central en Los Olivos, Lima</p>
-                                    <p class="text-neutral-400 text-xs">Atención enfocada en Lima Metropolitana y ejecución de proyectos en provincias.</p>
+                                    <p class="voltara-muted text-sky-300 text-xs">Sede y Cobertura</p>
+                                    <p class="voltara-heading text-white font-semibold">Sede central en Los Olivos, Lima</p>
+                                    <p class="voltara-muted text-sky-300 text-xs">Atención enfocada en Lima Metropolitana y ejecución de proyectos en provincias.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Mapa de Google Maps -->
-                    <div class="bg-[#1E1E1E] border border-neutral-800 rounded-2xl overflow-hidden shadow-xl">
-                        <div class="px-6 py-4 border-b border-neutral-800 flex items-center justify-between">
+                    <div data-tema-item="card" class="bg-[#0B2236] border border-sky-400/20 rounded-2xl overflow-hidden shadow-lg transition-colors">
+                        <div data-tema-item="divider" class="px-6 py-4 border-b border-sky-400/20 flex items-center justify-between">
                             <div>
-                                <h3 class="text-sm font-extrabold text-white">Ubicación en Google Maps</h3>
-                                <p class="text-xs text-neutral-400">Distrito de Los Olivos, Lima Metropolitana</p>
+                                <h3 class="voltara-heading text-sm font-extrabold text-white">Ubicación en Google Maps</h3>
+                                <p class="voltara-muted text-xs text-sky-300">Distrito de Los Olivos, Lima Metropolitana</p>
                             </div>
                             <a href="https://www.google.com/maps/search/?api=1&query=Los+Olivos,+Lima,+Peru" target="_blank" title="Abrir en Google Maps" aria-label="Abrir en Google Maps"
-                               class="w-9 h-9 rounded-lg bg-[#F26522]/15 border border-[#F26522]/40 text-[#F26522] hover:bg-[#F26522] hover:text-white flex items-center justify-center text-sm transition">
+                               class="w-9 h-9 rounded-lg bg-[#0D2B42] hover:bg-[#F26522] text-[#F59E0B] hover:text-white border border-sky-400/25 flex items-center justify-center text-sm transition">
                                 <i class="fas fa-up-right-from-square"></i>
                             </a>
                         </div>
-                        <div class="w-full h-64 bg-neutral-900">
+                        <div class="w-full h-64 bg-[#061522]">
                             <iframe
                                 title="Ubicación VOLTARA Ingeniería y Construcción S.A.C. - Los Olivos, Lima"
                                 src="https://maps.google.com/maps?q=Los%20Olivos,%20Lima,%20Peru&t=&z=14&ie=UTF8&iwloc=&output=embed"
@@ -808,17 +843,16 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-[#0F0F0F] border-t-2 border-voltara-orange py-12 px-4">
+    <footer class="bg-[#051521] text-white border-t-4 border-voltara-orange py-12 px-4">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-center md:text-left">
                 <div class="text-2xl font-black tracking-wide">
-                    <span class="text-white">VOL</span><span class="voltara-orange">TARA</span>
+                    <span class="text-white">VOL</span><span class="text-[#F59E0B]">TARA</span>
                 </div>
-                <p class="text-xs tracking-widest text-neutral-400 uppercase font-semibold">Ingeniería y Construcción S.A.C.</p>
-                <p class="text-sm text-neutral-400 mt-2">Jorge Huerta Julca &bull; Cel: 910 068 751 &bull; Los Olivos, Lima</p>
+                <p class="text-xs tracking-widest text-sky-300 uppercase font-semibold">Ingeniería y Construcción S.A.C.</p>
+                <p class="text-sm text-sky-100/80 mt-2">Jorge Huerta Julca &bull; Cel: 910 068 751 &bull; Los Olivos, Lima</p>
             </div>
 
-            <!-- Botones en el footer -->
             <div class="flex items-center gap-3">
                 <a href="https://wa.me/51910068751" target="_blank" title="WhatsApp" aria-label="WhatsApp"
                    class="w-11 h-11 rounded-full bg-[#25D366] hover:scale-110 text-white flex items-center justify-center text-xl transition">
@@ -829,7 +863,7 @@
                     <i class="fas fa-phone"></i>
                 </a>
                 <a href="mailto:jorgeh0981@gmail.com" title="Correo" aria-label="Correo"
-                   class="w-11 h-11 rounded-full bg-neutral-800 hover:bg-neutral-700 hover:scale-110 border border-neutral-600 text-white flex items-center justify-center text-lg transition">
+                   class="w-11 h-11 rounded-full bg-[#0D2B42] hover:bg-[#134061] hover:scale-110 border border-sky-400/25 text-[#38BDF8] flex items-center justify-center text-lg transition">
                     <i class="fas fa-envelope"></i>
                 </a>
                 <a href="https://www.linkedin.com/in/jorgr-huerta-215811256" target="_blank" title="LinkedIn" aria-label="LinkedIn"
@@ -840,26 +874,26 @@
         </div>
     </footer>
 
-    <!-- Botón whatsapp-->
+    <!-- Botón flotante de WhatsApp -->
     <a href="https://wa.me/51910068751?text=Hola%20VOLTARA,%20quisiera%20solicitar%20una%20cotización" target="_blank" title="Contactar por WhatsApp" aria-label="WhatsApp"
        class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-3xl shadow-2xl shadow-green-500/30 hover:scale-110 transition">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <!-- Lightbox para galería de proyectos -->
-    <div id="lightbox" onclick="cerrarLightboxFondo(event)" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4">
-        <div class="relative max-w-4xl w-full bg-[#1A1A1A] border border-neutral-700 rounded-2xl overflow-hidden shadow-2xl">
+    <div id="lightbox" onclick="cerrarLightboxFondo(event)" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+        <div data-tema-item="card" class="relative max-w-4xl w-full bg-[#0B2236] border border-sky-400/25 rounded-2xl overflow-hidden shadow-2xl transition-colors">
             <button onclick="cerrarLightbox()" title="Cerrar" aria-label="Cerrar"
-                    class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-[#F26522] text-white flex items-center justify-center text-lg transition">
+                    class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-[#061522] hover:bg-[#F26522] text-[#F59E0B] hover:text-white flex items-center justify-center text-lg transition cursor-pointer">
                 <i class="fas fa-times"></i>
             </button>
-            <div class="bg-black flex items-center justify-center max-h-[72vh] overflow-hidden">
+            <div class="bg-[#051521] flex items-center justify-center max-h-[72vh] overflow-hidden">
                 <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain">
             </div>
-            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-neutral-800">
+            <div data-tema-item="lightbox-bar" class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-sky-400/20 bg-[#0B2236] transition-colors">
                 <div>
-                    <h3 id="lightbox-titulo" class="text-lg font-bold text-white"></h3>
-                    <p id="lightbox-desc" class="text-xs md:text-sm text-neutral-400 mt-0.5"></p>
+                    <h3 id="lightbox-titulo" class="voltara-heading text-lg font-bold text-white"></h3>
+                    <p id="lightbox-desc" class="voltara-lead text-xs md:text-sm text-sky-200/80 mt-0.5"></p>
                 </div>
                 <a href="https://wa.me/51910068751?text=Hola%20VOLTARA,%20quisiera%20consultar%20sobre%20un%20proyecto%20similar" target="_blank" title="Consultar por WhatsApp" aria-label="WhatsApp"
                    class="w-10 h-10 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-xl shrink-0 transition">
@@ -869,18 +903,235 @@
         </div>
     </div>
 
-    <!-- Script para filtrar la galería de proyectos -->
     <script>
+        let modoClaroActivo = false;
+        let menuAbierto = false;
+
+        function sincronizarBloqueoScroll() {
+            const lightboxAbierto = !document.getElementById('lightbox').classList.contains('hidden');
+            document.body.style.overflow = (menuAbierto || lightboxAbierto) ? 'hidden' : '';
+        }
+
+        function seleccionarTarjeta(tarjeta) {
+            const yaSeleccionada = tarjeta.classList.contains('seleccionada');
+            document.querySelectorAll('.voltara-card.seleccionada').forEach(el => {
+                el.classList.remove('seleccionada', 'border-[#F59E0B]', 'ring-2', 'ring-[#F59E0B]/30');
+            });
+            if (!yaSeleccionada) {
+                tarjeta.classList.add('seleccionada', 'border-[#F59E0B]', 'ring-2', 'ring-[#F59E0B]/30');
+            }
+        }
+
+        function aplicarTema(claro) {
+            modoClaroActivo = claro;
+            document.body.classList.toggle('modo-claro', claro);
+
+            document.body.style.backgroundColor = claro ? '#F4F8FB' : '#071926';
+            document.body.style.color = claro ? '#08202E' : '#E6F1F8';
+
+            const header = document.querySelector('header[data-tema-item="header"]');
+            if (header) {
+                header.className = claro
+                    ? 'sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#D6E2E8] shadow-xs transition-colors'
+                    : 'sticky top-0 z-50 bg-[#071926]/95 backdrop-blur-md border-b border-sky-400/20 shadow-md transition-colors';
+            }
+
+            document.querySelectorAll('.voltara-brand-word').forEach(el => {
+                el.classList.toggle('text-[#08202E]', claro);
+                el.classList.toggle('text-white', !claro);
+            });
+
+            document.querySelectorAll('.voltara-brand-sub').forEach(el => {
+                el.classList.toggle('text-[#0B6E84]', claro);
+                el.classList.toggle('text-sky-300', !claro);
+            });
+
+            document.querySelectorAll('.voltara-svg-building').forEach(el => {
+                el.setAttribute('fill', claro ? '#08202E' : '#FFFFFF');
+            });
+
+            document.querySelectorAll('.voltara-svg-win').forEach(el => {
+                el.setAttribute('fill', claro ? '#FFFFFF' : '#071926');
+            });
+
+            const secNosotros = document.getElementById('nosotros');
+            if (secNosotros) {
+                secNosotros.classList.toggle('border-[#D6E2E8]', claro);
+                secNosotros.classList.toggle('border-sky-400/15', !claro);
+            }
+
+            const aboutBox = document.querySelector('[data-tema-item="about-box"]');
+            if (aboutBox) {
+                aboutBox.className = claro
+                    ? 'bg-white border border-[#D6E2E8] border-l-4 border-l-[#0B6E84] rounded-2xl p-7 md:p-9 mb-8 shadow-2xs transition-colors'
+                    : 'bg-[#0B2236] border border-sky-400/20 border-l-4 border-l-[#38BDF8] rounded-2xl p-7 md:p-9 mb-8 shadow-md transition-colors';
+            }
+
+            document.querySelectorAll('.voltara-about-p1').forEach(el => {
+                el.classList.toggle('text-[#08202E]', claro);
+                el.classList.toggle('text-sky-100', !claro);
+            });
+
+            document.querySelectorAll('.voltara-heading').forEach(el => {
+                el.classList.toggle('text-[#08202E]', claro);
+                el.classList.toggle('text-white', !claro);
+            });
+
+            document.querySelectorAll('.voltara-lead').forEach(el => {
+                el.classList.toggle('text-[#4A6572]', claro);
+                el.classList.toggle('text-sky-200/80', !claro);
+            });
+
+            document.querySelectorAll('.voltara-muted').forEach(el => {
+                el.classList.toggle('text-[#4A6572]', claro);
+                el.classList.toggle('text-sky-300', !claro);
+            });
+
+            document.querySelectorAll('.voltara-substrong').forEach(el => {
+                el.classList.toggle('text-[#08202E]', claro);
+                el.classList.toggle('text-[#F59E0B]', !claro);
+            });
+
+            document.querySelectorAll('.voltara-label').forEach(el => {
+                el.classList.toggle('text-[#1E3A4A]', claro);
+                el.classList.toggle('text-sky-200', !claro);
+            });
+
+            document.querySelectorAll('[data-tema-item="card"]').forEach(el => {
+                el.classList.toggle('bg-white', claro);
+                el.classList.toggle('border-[#D6E2E8]', claro);
+                el.classList.toggle('bg-[#0B2236]', !claro);
+                el.classList.toggle('border-sky-400/20', !claro);
+            });
+
+            document.querySelectorAll('[data-tema-item="card-soft"]').forEach(el => {
+                el.classList.toggle('bg-white', claro);
+                el.classList.toggle('border-[#D6E2E8]', claro);
+                el.classList.toggle('bg-[#0A1F31]', !claro);
+                el.classList.toggle('border-sky-400/20', !claro);
+            });
+
+            document.querySelectorAll('[data-tema-item="divider"]').forEach(el => {
+                el.classList.toggle('border-[#D6E2E8]', claro);
+                el.classList.toggle('border-sky-400/20', !claro);
+            });
+
+            const commitSec = document.getElementById('compromisos');
+            if (commitSec) {
+                commitSec.className = claro
+                    ? 'py-16 px-4 bg-[#EBF2F6] border-y border-[#D6E2E8] transition-colors'
+                    : 'py-16 px-4 bg-[#091E2F] border-y border-sky-400/15 transition-colors';
+            }
+
+            const gallerySec = document.getElementById('proyectos');
+            if (gallerySec) {
+                gallerySec.className = claro
+                    ? 'py-20 px-4 bg-white border-b border-[#D6E2E8] transition-colors'
+                    : 'py-20 px-4 bg-[#071926] border-b border-sky-400/15 transition-colors';
+            }
+
+            const contactSec = document.getElementById('contacto');
+            if (contactSec) {
+                const oculto = contactSec.classList.contains('hidden');
+                contactSec.className = `${oculto ? 'hidden ' : ''}min-h-screen py-16 px-4 ${claro ? 'bg-white border-b border-[#D6E2E8]' : 'bg-[#071926] border-b border-sky-400/15'} transition-colors`;
+            }
+
+            document.querySelectorAll('[data-tema-item="input"]').forEach(el => {
+                el.classList.toggle('bg-[#F4F7F9]', claro);
+                el.classList.toggle('border-[#C8D9E2]', claro);
+                el.classList.toggle('text-[#08202E]', claro);
+                el.classList.toggle('bg-[#061522]', !claro);
+                el.classList.toggle('border-sky-400/25', !claro);
+                el.classList.toggle('text-white', !claro);
+            });
+
+            const lbBar = document.querySelector('[data-tema-item="lightbox-bar"]');
+            if (lbBar) {
+                lbBar.classList.toggle('bg-white', claro);
+                lbBar.classList.toggle('border-[#D6E2E8]', claro);
+                lbBar.classList.toggle('bg-[#0B2236]', !claro);
+                lbBar.classList.toggle('border-sky-400/20', !claro);
+            }
+
+            const menuLateral = document.getElementById('menu-lateral');
+            if (menuLateral) {
+                menuLateral.classList.toggle('bg-white', claro);
+                menuLateral.classList.toggle('border-[#D6E2E8]', claro);
+                menuLateral.classList.toggle('bg-[#091F30]', !claro);
+                menuLateral.classList.toggle('border-sky-400/20', !claro);
+            }
+
+            document.querySelectorAll('[data-tema-item="nav"]').forEach(el => {
+                el.classList.toggle('text-[#08202E]', claro);
+                el.classList.toggle('hover:bg-orange-50', claro);
+                el.classList.toggle('text-[#E6F1F8]', !claro);
+                el.classList.toggle('hover:bg-sky-900/50', !claro);
+            });
+
+            const switchPill = document.querySelector('[data-tema-item="switch-pill"]');
+            if (switchPill) {
+                switchPill.classList.toggle('bg-[#EDF3F6]', claro);
+                switchPill.classList.toggle('border-[#C8D9E2]', claro);
+                switchPill.classList.toggle('bg-[#0D2B42]', !claro);
+                switchPill.classList.toggle('border-sky-400/25', !claro);
+            }
+
+            const switchLabel = document.querySelector('[data-tema-item="switch-label"]');
+            if (switchLabel) {
+                switchLabel.classList.toggle('text-[#08202E]', claro);
+                switchLabel.classList.toggle('text-[#E6F1F8]', !claro);
+            }
+
+            const drawerFooter = document.querySelector('[data-tema-item="drawer-footer"]');
+            if (drawerFooter) {
+                drawerFooter.className = claro
+                    ? 'p-5 border-t border-[#D6E2E8] bg-[#F4F7F9]'
+                    : 'p-5 border-t border-sky-400/20 bg-[#061522]';
+            }
+
+            const quickBtn = document.getElementById('boton-tema-rapido');
+            if (quickBtn) {
+                quickBtn.className = claro
+                    ? 'w-10 h-10 rounded-lg bg-[#EDF3F6] hover:bg-orange-50 border border-[#C8D9E2] hover:border-[#F26522] text-[#08202E] hover:text-[#F26522] flex items-center justify-center text-base transition cursor-pointer shadow-xs'
+                    : 'w-10 h-10 rounded-lg bg-[#0D2B42] hover:bg-sky-900 border border-sky-400/25 hover:border-[#F59E0B] text-[#F59E0B] flex items-center justify-center text-base transition cursor-pointer shadow-xs';
+            }
+
+            const switchBtn = document.getElementById('switch-tema');
+            const switchThumb = document.getElementById('switch-thumb');
+            const textoModo = document.getElementById('texto-modo');
+            const iconoModo = document.getElementById('icono-modo');
+            const iconoRapido = document.getElementById('icono-tema-rapido');
+
+            if (switchBtn) switchBtn.setAttribute('aria-checked', claro ? 'true' : 'false');
+            if (switchThumb) {
+                switchThumb.classList.toggle('translate-x-0', !claro);
+                switchThumb.classList.toggle('translate-x-5', claro);
+            }
+            if (textoModo) textoModo.textContent = claro ? 'Modo Oscuro' : 'Modo Claro';
+            if (iconoModo) iconoModo.className = claro ? 'fas fa-moon text-[#F26522]' : 'fas fa-sun text-[#F59E0B]';
+            if (iconoRapido) iconoRapido.className = claro ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        function alternarModoTema() {
+            aplicarTema(!modoClaroActivo);
+        }
+
         function abrirMenuLateral() {
-            document.getElementById('menu-lateral').classList.remove('-translate-x-full');
+            menuAbierto = true;
+            const menuLateral = document.getElementById('menu-lateral');
+            menuLateral.classList.remove('-translate-x-full');
+            menuLateral.classList.add('translate-x-0');
             document.getElementById('menu-backdrop').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+            sincronizarBloqueoScroll();
         }
 
         function cerrarMenuLateral() {
-            document.getElementById('menu-lateral').classList.add('-translate-x-full');
+            menuAbierto = false;
+            const menuLateral = document.getElementById('menu-lateral');
+            menuLateral.classList.remove('translate-x-0');
+            menuLateral.classList.add('-translate-x-full');
             document.getElementById('menu-backdrop').classList.add('hidden');
-            document.body.style.overflow = '';
+            sincronizarBloqueoScroll();
         }
 
         function navegarSeccion(id) {
@@ -925,9 +1176,9 @@
 
             botones.forEach(btn => {
                 btn.classList.remove('bg-[#F26522]', 'text-white');
-                btn.classList.add('bg-[#1F1F1F]', 'text-neutral-300');
+                btn.classList.add('bg-[#0D2B42]', 'text-sky-200');
             });
-            boton.classList.remove('bg-[#1F1F1F]', 'text-neutral-300');
+            boton.classList.remove('bg-[#0D2B42]', 'text-sky-200');
             boton.classList.add('bg-[#F26522]', 'text-white');
 
             tarjetas.forEach(tarjeta => {
@@ -947,14 +1198,14 @@
             document.getElementById('lightbox-desc').textContent = elemento.dataset.desc;
             lightbox.classList.remove('hidden');
             lightbox.classList.add('flex');
-            document.body.style.overflow = 'hidden';
+            sincronizarBloqueoScroll();
         }
 
         function cerrarLightbox() {
             const lightbox = document.getElementById('lightbox');
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
-            document.body.style.overflow = '';
+            sincronizarBloqueoScroll();
         }
 
         function cerrarLightboxFondo(event) {
